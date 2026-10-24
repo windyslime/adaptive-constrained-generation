@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-constraints.local/schemas/task.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "category", "title", "source", "input_material",
+    "long_term_rules", "current_task", "editable_bounds", "must_include", "forbidden",
+    "reference_draft", "checks", "difficulty", "rounds", "repetitions"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "minLength": 1},
+    "id": {"type": "string", "minLength": 1},
+    "category": {"enum": ["basic", "stress"]},
+    "title": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "reference"],
+      "properties": {
+        "kind": {"enum": ["public", "self_authored"]},
+        "reference": {"type": "string", "minLength": 1}
+      }
+    },
+    "input_material": {"type": "string", "minLength": 1},
+    "long_term_rules": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "current_task": {"type": "string", "minLength": 1},
+    "editable_bounds": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "must_include": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "forbidden": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "reference_draft": {"type": "string", "minLength": 1},
+    "checks": {"type": "array", "items": {"$ref": "#/$defs/check"}},
+    "difficulty": {"$ref": "#/$defs/difficulty"},
+    "rounds": {"type": "array", "items": {"$ref": "#/$defs/round"}},
+    "repetitions": {"enum": [3, 5, 7]}
+  },
+  "$defs": {
+    "check": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "description"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["contains", "forbidden", "length", "heading", "format", "source", "field"]},
+        "description": {"type": "string", "minLength": 1},
+        "value": {}
+      }
+    },
+    "difficulty": {
+      "type": "object", "additionalProperties": false,
+      "required": ["material_length", "constraint_count", "step_count", "pressure_count", "level"],
+      "properties": {
+        "material_length": {"type": "integer", "minimum": 0},
+        "constraint_count": {"type": "integer", "minimum": 0},
+        "step_count": {"type": "integer", "minimum": 0},
+        "pressure_count": {"type": "integer", "minimum": 0},
+        "level": {"enum": ["simple", "general", "difficult"]}
+      }
+    },
+    "round": {
+      "type": "object", "additionalProperties": false,
+      "required": ["number", "kind", "instruction"],
+      "properties": {
+        "number": {"type": "integer", "minimum": 1, "maximum": 9},
+        "kind": {"enum": ["initial", "structure", "revision", "terminology", "rule_change", "check"]},
+        "instruction": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

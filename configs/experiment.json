@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "conditions": ["C1", "C2", "C3", "C4"],
+  "models": [
+    {
+      "id": "model_a",
+      "name": "REPLACE_WITH_SILICONFLOW_MODEL_A",
+      "platform": "siliconflow",
+      "temperature": 0.7,
+      "max_output_tokens": 1600,
+      "seeds": [101, 102, 103, 104, 105, 106, 107]
+    },
+    {
+      "id": "model_b",
+      "name": "REPLACE_WITH_SILICONFLOW_MODEL_B",
+      "platform": "siliconflow",
+      "temperature": 0.7,
+      "max_output_tokens": 1600,
+      "seeds": [201, 202, 203, 204, 205, 206, 207]
+    }
+  ],
+  "judge_model": {
+    "id": "judge",
+    "name": "REPLACE_WITH_SILICONFLOW_JUDGE_MODEL",
+    "platform": "siliconflow",
+    "temperature": 0.0,
+    "max_output_tokens": 900,
+    "seeds": [301]
+  },
+  "rounds": {"basic": 3, "stress": 9},
+  "repetitions": {"simple": 3, "general": 5, "difficult": 7}
+}

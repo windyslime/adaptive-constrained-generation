@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-constraints.local/schemas/run.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id", "task_id", "condition_id", "model_id", "repetition", "difficulty",
+    "round_count", "status", "created_at", "request_parameters"
+  ],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "condition_id": {"enum": ["C1", "C2", "C3", "C4"]},
+    "model_id": {"type": "string", "minLength": 1},
+    "repetition": {"type": "integer", "minimum": 1},
+    "difficulty": {"enum": ["simple", "general", "difficult"]},
+    "round_count": {"enum": [3, 9]},
+    "status": {"enum": ["planned", "running", "completed", "failed"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "request_parameters": {"type": "object"}
+  }
+}
