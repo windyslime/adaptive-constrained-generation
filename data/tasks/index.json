@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "task_count": 20,
+  "category_counts": {
+    "basic": 10,
+    "stress": 10
+  },
+  "tasks": [
+    {
+      "id": "B01",
+      "category": "basic",
+      "path": "basic/B01.json",
+      "difficulty": "simple",
+      "rounds": 3,
+      "repetitions": 3
+    },
+    {
+      "id": "B02",
+      "category": "basic",
+      "path": "basic/B02.json",
+      "difficulty": "simple",
+      "rounds": 3,
+      "repetitions": 3
+    },
+    {
+      "id": "B03",
+      "category": "basic",
+      "path": "basic/B03.json",
+      "difficulty": "general",
+      "rounds": 3,
+      "repetitions": 5
+    },
+    {
+      "id": "B04",
+      "category": "basic",
+      "path": "basic/B04.json",
+      "difficulty": "general",
+      "rounds": 3,
+      "repetitions": 5
+    },
+    {
+      "id": "B05",
+      "category": "basic",
+      "path": "basic/B05.json",
+      "difficulty": "general",
+      "rounds": 3,
+      "repetitions": 5
+    },
+    {
+      "id": "B06",
+      "category": "basic",
+      "path": "basic/B06.json",
+      "difficulty": "difficult",
+      "rounds": 3,
+      "repetitions": 7
+    },
+    {
+      "id": "B07",
+      "category": "basic",
+      "path": "basic/B07.json",
+      "difficulty": "general",
+      "rounds": 3,
+      "repetitions": 5
+    },
+    {
+      "id": "B08",
+      "category": "basic",
+      "path": "basic/B08.json",
+      "difficulty": "general",
+      "rounds": 3,
+      "repetitions": 5
+    },
+    {
+      "id": "B09",
+      "category": "basic",
+      "path": "basic/B09.json",
+      "difficulty": "general",
+      "rounds": 3,
+      "repetitions": 5
+    },
+    {
+      "id": "B10",
+      "category": "basic",
+      "path": "basic/B10.json",
+      "difficulty": "difficult",
+      "rounds": 3,
+      "repetitions": 7
+    },
+    {
+      "id": "S01",
+      "category": "stress",
+      "path": "stress/S01.json",
+      "difficulty": "general",
+      "rounds": 9,
+      "repetitions": 5
+    },
+    {
+      "id": "S02",
+      "category": "stress",
+      "path": "stress/S02.json",
+      "difficulty": "general",
+      "rounds": 9,
+      "repetitions": 5
+    },
+    {
+      "id": "S03",
+      "category": "stress",
+      "path": "stress/S03.json",
+      "difficulty": "difficult",
+      "rounds": 9,
+      "repetitions": 7
+    },
+    {
+      "id": "S04",
+      "category": "stress",
+      "path": "stress/S04.json",
+      "difficulty": "difficult",
+      "rounds": 9,
+      "repetitions": 7
+    },
+    {
+      "id": "S05",
+      "category": "stress",
+      "path": "stress/S05.json",
+      "difficulty": "difficult",
+      "rounds": 9,
+      "repetitions": 7
+    },
+    {
+      "id": "S06",
+      "category": "stress",
+      "path": "stress/S06.json",
+      "difficulty": "difficult",
+      "rounds": 9,
+      "repetitions": 7
+    },
+    {
+      "id": "S07",
+      "category": "stress",
+      "path": "stress/S07.json",
+      "difficulty": "difficult",
+      "rounds": 9,
+      "repetitions": 7
+    },
+    {
+      "id": "S08",
+      "category": "stress",
+      "path": "stress/S08.json",
+      "difficulty": "general",
+      "rounds": 9,
+      "repetitions": 5
+    },
+    {
+      "id": "S09",
+      "category": "stress",
+      "path": "stress/S09.json",
+      "difficulty": "difficult",
+      "rounds": 9,
+      "repetitions": 7
+    },
+    {
+      "id": "S10",
+      "category": "stress",
+      "path": "stress/S10.json",
+      "difficulty": "difficult",
+      "rounds": 9,
+      "repetitions": 7
+    }
+  ]
+}
+

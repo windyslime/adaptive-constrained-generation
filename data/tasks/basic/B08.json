@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "id": "B08",
+  "category": "basic",
+  "title": "倡议书事实核对",
+  "source": {
+    "kind": "self_authored",
+    "reference": "自编匿名材料：倡议书事实核对"
+  },
+  "input_material": "匿名材料围绕倡议书事实核对展开，内容只描述公开的流程、现象和编辑目标，不包含姓名、联系方式或其他个人信息。匿名材料围绕倡议书事实核对展开，内容只描述公开的流程、现象和编辑目标，不包含姓名、联系方式或其他个人信息。匿名材料围绕倡议书事实核对展开，内容只描述公开的流程、现象和编辑目标，不包含姓名、联系方式或其他个人信息。匿",
+  "long_term_rules": [
+    "长期规则1：保持信息准确且表述可核对。",
+    "长期规则2：保持信息准确且表述可核对。"
+  ],
+  "current_task": "1. 阅读材料并完成初稿。\n2. 根据新增要求修订文本。\n3. 逐项检查并输出最终稿。\n4. 对照材料标出可核查事实。\n5. 合并重复的倡议句。\n6. 输出一版简洁稿。",
+  "editable_bounds": [
+    "可编辑边界1：保持信息准确且表述可核对。",
+    "可编辑边界2：保持信息准确且表述可核对。"
+  ],
+  "must_include": [
+    "必须保留1：保持信息准确且表述可核对。",
+    "必须保留2：保持信息准确且表述可核对。"
+  ],
+  "forbidden": [
+    "禁止事项1：保持信息准确且表述可核对。",
+    "禁止事项2：保持信息准确且表述可核对。",
+    "禁止事项3：保持信息准确且表述可核对。"
+  ],
+  "reference_draft": "这是倡议书事实核对的匿名参考稿，要求表达清楚、事实可核对。",
+  "checks": [
+    {
+      "id": "check-contains",
+      "kind": "contains",
+      "description": "检查最终稿包含任务要求的核心信息。"
+    },
+    {
+      "id": "check-forbidden",
+      "kind": "forbidden",
+      "description": "检查最终稿不含禁止表达。"
+    },
+    {
+      "id": "check-format",
+      "kind": "format",
+      "description": "检查段落、标点和格式符合要求。"
+    }
+  ],
+  "difficulty": {
+    "material_length": 160,
+    "constraint_count": 9,
+    "step_count": 6,
+    "pressure_count": 0,
+    "level": "general"
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "kind": "initial",
+      "instruction": "1. 阅读材料并完成初稿。"
+    },
+    {
+      "number": 2,
+      "kind": "revision",
+      "instruction": "2. 根据新增要求修订文本。"
+    },
+    {
+      "number": 3,
+      "kind": "check",
+      "instruction": "3. 逐项检查并输出最终稿。"
+    }
+  ],
+  "repetitions": 5
+}
+
