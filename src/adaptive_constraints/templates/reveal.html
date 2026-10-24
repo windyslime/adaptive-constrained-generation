@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>参考结果 · {{ sample.sample_id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='rating.css') }}">
+</head>
+<body>
+<header class="topbar"><div><span class="eyebrow">LOCAL BLIND RATING</span><h1>参考结果与复评</h1></div><a class="quiet-link" href="/rating">返回样本列表</a></header>
+<main class="shell">
+  <div class="page-meta"><span>样本 {{ sample.sample_id }}</span><span>匿名条件：{{ sample.condition_label }}</span></div>
+  <section class="reference-panel">
+    <div class="section-heading"><span class="step">05</span><h2>专家参考稿</h2><span class="revealed-badge">已揭示</span></div>
+    <pre>{{ reference.reference_draft }}</pre>
+    <div class="reference-grid"><div><h3>必备内容</h3><ul>{% for item in reference.must_include %}<li>{{ item }}</li>{% endfor %}</ul></div><div><h3>禁止事项</h3><ul>{% for item in reference.forbidden %}<li>{{ item }}</li>{% endfor %}</ul></div></div>
+  </section>
+  {% if state == 'reference_ready' %}
+  <form class="rating-form" method="post" action="/rating/{{ sample.sample_id }}/final">
+    <input type="hidden" name="rater_id" value="{{ rater_id }}">
+    <div class="section-heading"><span class="step">06</span><h2>提交复评分</h2></div>
+    {% for item in dimensions %}<fieldset><legend>{{ item.dimension }}</legend><div class="score-options">{% for score in range(1, 5) %}<label><input required type="radio" name="{{ item.dimension }}" value="{{ score }}"><span>{{ score }}</span></label>{% endfor %}</div></fieldset>{% endfor %}
+    <label class="notes-label">备注<textarea name="notes" rows="4" placeholder="参考结果揭示后的复评理由"></textarea></label>
+    <label class="check-filter"><input type="checkbox" name="conflict" value="1"> 标记为需要冲突复核</label>
+    <button class="primary-button" type="submit">提交复评分</button>
+  </form>
+  {% else %}<div class="notice">复评分已保存。该样本评分流程已完成。</div>{% endif %}
+</main>
+</body>
+</html>

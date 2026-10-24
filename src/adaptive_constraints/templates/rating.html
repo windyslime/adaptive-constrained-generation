@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if index %}待评分样本{% else %}盲评分 · {{ sample.sample_id }}{% endif %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='rating.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <span class="eyebrow">LOCAL BLIND RATING</span>
+    <h1>{% if index %}待评分样本{% else %}盲评分工作台{% endif %}</h1>
+  </div>
+  {% if not index %}<a class="quiet-link" href="/rating">返回样本列表</a>{% endif %}
+</header>
+<main class="shell">
+{% if index %}
+  <section class="progress-panel" aria-label="评分进度">
+    <div><strong>{{ progress.complete }}</strong><span>/ {{ progress.total }} 个样本已完成</span></div>
+    <div class="progress-track"><span style="width: {% if progress.total %}{{ (progress.complete / progress.total * 100)|round(0) }}{% else %}0{% endif %}%"></span></div>
+    <nav class="filter-row" aria-label="筛选">
+      <a class="filter {% if status_filter == 'all' %}active{% endif %}" href="/rating?rater_id={{ rater_id }}&status=all">全部</a>
+      <a class="filter {% if status_filter == 'pending' %}active{% endif %}" href="/rating?rater_id={{ rater_id }}&status=pending">待初评</a>
+      <a class="filter {% if status_filter in ('reference', 'reference_ready') %}active{% endif %}" href="/rating?rater_id={{ rater_id }}&status=reference">待复评</a>
+      <a class="filter {% if status_filter in ('complete', 'final_complete') %}active{% endif %}" href="/rating?rater_id={{ rater_id }}&status=complete">已完成</a>
+      <label class="check-filter"><input type="checkbox" {% if conflict_filter %}checked{% endif %} onchange="location.href='/rating?rater_id={{ rater_id }}&status={{ status_filter }}&conflict=' + (this.checked ? 'true' : 'false')"> 只看冲突标记</label>
+    </nav>
+  </section>
+  <section class="toolbar"><span>评分者：{{ rater_id }}</span><span class="toolbar-actions"><a href="/export/csv">导出 CSV</a><a href="/export/json">导出 JSON</a></span></section>
+  <section class="sample-list">
+  {% for entry in entries %}
+    <a class="sample-row" href="/rating/{{ entry.sample.sample_id }}?rater_id={{ rater_id }}">
+      <span class="sample-id">{{ entry.sample.sample_id }}</span>
+      <span class="sample-title">{{ entry.sample.title }}</span>
+      <span class="condition-chip">{{ entry.sample.condition_label }}</span>
+      {% if entry.has_conflict %}<span class="conflict-chip">冲突</span>{% endif %}
+      <span class="state state-{{ entry.state }}">{% if entry.state == 'initial_pending' %}待初评{% elif entry.state == 'reference_ready' %}待复评{% else %}已完成{% endif %}</span>
+    </a>
+  {% else %}<p class="empty">当前筛选条件下没有样本。</p>{% endfor %}
+  </section>
+{% else %}
+  <div class="page-meta"><span>样本 {{ sample.sample_id }}</span><span>评分阶段：{% if state == 'initial_pending' %}初评{% elif state == 'reference_ready' %}复评{% else %}已完成{% endif %}</span></div>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <section class="task-panel">
+    <div class="section-heading"><span class="step">01</span><h2>任务要求</h2></div>
+    <h3>{{ sample.title }}</h3>
+    <p class="preserve">{{ sample.current_task }}</p>
+    {% if sample.input_material != '暂无输入材料' %}<details><summary>输入材料</summary><p class="preserve">{{ sample.input_material }}</p></details>{% endif %}
+    {% if sample.long_term_rules %}<details><summary>长期规则</summary><ul>{% for item in sample.long_term_rules %}<li>{{ item }}</li>{% endfor %}</ul></details>{% endif %}
+  </section>
+  <section class="output-panel">
+    <div class="section-heading"><span class="step">02</span><h2>模型输出</h2><span class="condition-chip">{{ sample.condition_label }}</span></div>
+    <p class="blind-note">输出仅显示匿名实验条件编号。</p>
+    {% for output in sample.outputs %}<article class="output-card"><h3>{{ output.label }}</h3><pre>{{ output.text }}</pre></article>{% endfor %}
+  </section>
+  <section class="rubric-panel">
+    <div class="section-heading"><span class="step">03</span><h2>五维量规</h2></div>
+    {% for item in dimensions %}<article class="rubric-row"><h3>{{ item.dimension }}</h3><div class="anchors">{% for score in range(1, 5) %}<div><b>{{ score }}</b><span>{{ item.anchor(score) }}</span></div>{% endfor %}</div></article>{% endfor %}
+  </section>
+  {% if state == 'initial_pending' %}
+  <form class="rating-form" method="post" action="/rating/{{ sample.sample_id }}/initial">
+    <input type="hidden" name="rater_id" value="{{ rater_id }}">
+    <div class="section-heading"><span class="step">04</span><h2>提交初评分</h2></div>
+    {% for item in dimensions %}<fieldset><legend>{{ item.dimension }}</legend><div class="score-options">{% for score in range(1, 5) %}<label><input required type="radio" name="{{ item.dimension }}" value="{{ score }}"><span>{{ score }}</span></label>{% endfor %}</div></fieldset>{% endfor %}
+    <label class="notes-label">备注<textarea name="notes" rows="4" placeholder="记录初看时的依据"></textarea></label>
+    <label class="check-filter"><input type="checkbox" name="conflict" value="1"> 标记为需要冲突复核</label>
+    <button class="primary-button" type="submit">提交初评分并揭示参考结果</button>
+  </form>
+  {% else %}<div class="notice">初评分已保存。参考结果已在下一页揭示。</div>{% endif %}
+{% endif %}
+</main>
+</body>
+</html>
