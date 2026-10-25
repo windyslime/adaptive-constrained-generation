@@ -1,0 +1,5573 @@
+{
+  "structured_id": "C4",
+  "baseline_ids": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "alpha": 0.05,
+  "comparisons": [
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "rule_compliance_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": -0.2272727272727273,
+      "difference": -0.2272727272727273,
+      "ci_low": -3.1150465309487947,
+      "ci_high": 2.6605010764033397,
+      "confidence_interval": [
+        -3.1150465309487947,
+        2.6605010764033397
+      ],
+      "effect_size": -0.7071067811865476,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        1.0,
+        0.5454545454545454
+      ],
+      "baseline_values": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "common_score",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "stability",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 1,
+      "estimate": -1.0,
+      "difference": -1.0,
+      "ci_low": -1.0,
+      "ci_high": -1.0,
+      "confidence_interval": [
+        -1.0,
+        -1.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        -1.0
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "forbidden_error_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "fact_overreach_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "missing_key_field_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "rework_count",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "tokens",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 60135.0,
+      "difference": 60135.0,
+      "ci_low": -676469.1009655193,
+      "ci_high": 796739.1009655193,
+      "confidence_interval": [
+        -676469.1009655193,
+        796739.1009655193
+      ],
+      "effect_size": 0.7334897241194548,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        5662.0,
+        571615.0
+      ],
+      "baseline_values": [
+        3499.0,
+        453508.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "response_time",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": -2437.0,
+      "difference": -2437.0,
+      "ci_low": -102739.78018736304,
+      "ci_high": 97865.78018736304,
+      "confidence_interval": [
+        -102739.78018736304,
+        97865.78018736304
+      ],
+      "effect_size": -0.21829480944408616,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        14037.0,
+        50552.0
+      ],
+      "baseline_values": [
+        8580.0,
+        60883.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "check_time",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "rating_count",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "rule_compliance_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 0.3,
+      "difference": 0.3,
+      "ci_low": -0.9706204736174697,
+      "ci_high": 1.5706204736174698,
+      "confidence_interval": [
+        -0.9706204736174697,
+        1.5706204736174698
+      ],
+      "effect_size": 2.1213203435596415,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        1.0,
+        1.0
+      ],
+      "baseline_values": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "common_score",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "stability",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 1,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        0.0
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "forbidden_error_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "fact_overreach_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "missing_key_field_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "rework_count",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "tokens",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 47402.5,
+      "difference": 47402.5,
+      "ci_low": -564915.8593386265,
+      "ci_high": 659720.8593386265,
+      "confidence_interval": [
+        -564915.8593386265,
+        659720.8593386265
+      ],
+      "effect_size": 0.6955443333270109,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        5950.0,
+        490063.0
+      ],
+      "baseline_values": [
+        6738.0,
+        394470.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "response_time",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": -5676.0,
+      "difference": -5676.0,
+      "ci_low": -163537.8876422344,
+      "ci_high": 152185.8876422344,
+      "confidence_interval": [
+        -163537.8876422344,
+        152185.8876422344
+      ],
+      "effect_size": -0.3230471740192244,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        25430.0,
+        140863.0
+      ],
+      "baseline_values": [
+        43530.0,
+        134115.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "check_time",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "rating_count",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "rule_compliance_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 0.03636363636363632,
+      "difference": 0.03636363636363632,
+      "ci_low": -0.7722130286656628,
+      "ci_high": 0.8449403013929353,
+      "confidence_interval": [
+        -0.7722130286656628,
+        0.8449403013929353
+      ],
+      "effect_size": 0.40406101782088366,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        1.0,
+        0.7727272727272727
+      ],
+      "baseline_values": [
+        0.9,
+        0.8
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "common_score",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "stability",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 1,
+      "estimate": -0.5,
+      "difference": -0.5,
+      "ci_low": -0.5,
+      "ci_high": -0.5,
+      "confidence_interval": [
+        -0.5,
+        -0.5
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        -0.5
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "forbidden_error_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "fact_overreach_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "missing_key_field_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 1,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        1.0
+      ],
+      "baseline_values": [
+        1.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "rework_count",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "tokens",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 53768.75,
+      "difference": 53768.75,
+      "ci_low": -620692.480152073,
+      "ci_high": 728229.980152073,
+      "confidence_interval": [
+        -620692.480152073,
+        728229.980152073
+      ],
+      "effect_size": 0.7162651169843245,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        5806.0,
+        530839.0
+      ],
+      "baseline_values": [
+        5118.5,
+        423989.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "response_time",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": -4056.5,
+      "difference": -4056.5,
+      "ci_low": -32836.053727435676,
+      "ci_high": 24723.05372743568,
+      "confidence_interval": [
+        -32836.053727435676,
+        24723.05372743568
+      ],
+      "effect_size": -1.2663923434363047,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        19733.5,
+        95707.5
+      ],
+      "baseline_values": [
+        26055.0,
+        97499.0
+      ]
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "check_time",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C1",
+      "structured_id": "C4",
+      "metric": "rating_count",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "rule_compliance_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 0.2727272727272727,
+      "difference": 0.2727272727272727,
+      "ci_low": -3.1926012916840065,
+      "ci_high": 3.7380558371385524,
+      "confidence_interval": [
+        -3.1926012916840065,
+        3.7380558371385524
+      ],
+      "effect_size": 0.7071067811865476,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        1.0,
+        0.5454545454545454
+      ],
+      "baseline_values": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "common_score",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "stability",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 1,
+      "estimate": -1.0,
+      "difference": -1.0,
+      "ci_low": -1.0,
+      "ci_high": -1.0,
+      "confidence_interval": [
+        -1.0,
+        -1.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        -1.0
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "forbidden_error_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 1,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01"
+      ],
+      "structured_values": [
+        0.0
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "fact_overreach_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "missing_key_field_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 1,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        1.0
+      ],
+      "baseline_values": [
+        1.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "rework_count",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "tokens",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 4409.0,
+      "difference": 4409.0,
+      "ci_low": -32070.51379755754,
+      "ci_high": 40888.51379755754,
+      "confidence_interval": [
+        -32070.51379755754,
+        40888.51379755754
+      ],
+      "effect_size": 1.0859051892203024,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        5662.0,
+        571615.0
+      ],
+      "baseline_values": [
+        4124.0,
+        564335.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "response_time",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 1905.0,
+      "difference": 1905.0,
+      "ci_low": -61435.430609830844,
+      "ci_high": 65245.430609830844,
+      "confidence_interval": [
+        -61435.430609830844,
+        65245.430609830844
+      ],
+      "effect_size": 0.27021833864801864,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        14037.0,
+        50552.0
+      ],
+      "baseline_values": [
+        7147.0,
+        53632.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "check_time",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "rating_count",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "rule_compliance_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 1,
+      "estimate": 0.19999999999999996,
+      "difference": 0.19999999999999996,
+      "ci_low": 0.19999999999999996,
+      "ci_high": 0.19999999999999996,
+      "confidence_interval": [
+        0.19999999999999996,
+        0.19999999999999996
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01"
+      ],
+      "structured_values": [
+        1.0
+      ],
+      "baseline_values": [
+        0.8
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "common_score",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "stability",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "forbidden_error_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 1,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01"
+      ],
+      "structured_values": [
+        0.0
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "fact_overreach_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "missing_key_field_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "rework_count",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "tokens",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 29224.5,
+      "difference": 29224.5,
+      "ci_low": -341904.6810365585,
+      "ci_high": 400353.6810365585,
+      "confidence_interval": [
+        -341904.6810365585,
+        400353.6810365585
+      ],
+      "effect_size": 0.7074941242031003,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        5950.0,
+        490063.0
+      ],
+      "baseline_values": [
+        5934.0,
+        431630.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "response_time",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 5045.5,
+      "difference": 5045.5,
+      "ci_low": -130713.94450365851,
+      "ci_high": 140804.9445036585,
+      "confidence_interval": [
+        -130713.94450365851,
+        140804.9445036585
+      ],
+      "effect_size": 0.33391429308593995,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        25430.0,
+        140863.0
+      ],
+      "baseline_values": [
+        31069.0,
+        125133.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "check_time",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "rating_count",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "rule_compliance_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 0.43636363636363634,
+      "difference": 0.43636363636363634,
+      "ci_low": -3.837541593076942,
+      "ci_high": 4.710268865804215,
+      "confidence_interval": [
+        -3.837541593076942,
+        4.710268865804215
+      ],
+      "effect_size": 0.9173277161338994,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        1.0,
+        0.7727272727272727
+      ],
+      "baseline_values": [
+        0.9,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "common_score",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "stability",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 1,
+      "estimate": -0.5,
+      "difference": -0.5,
+      "ci_low": -0.5,
+      "ci_high": -0.5,
+      "confidence_interval": [
+        -0.5,
+        -0.5
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        -0.5
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "forbidden_error_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 1,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01"
+      ],
+      "structured_values": [
+        0.0
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "fact_overreach_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "missing_key_field_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 1,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        1.0
+      ],
+      "baseline_values": [
+        1.0
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "rework_count",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "tokens",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 16816.75,
+      "difference": 16816.75,
+      "ci_low": -186987.59741705804,
+      "ci_high": 220621.09741705804,
+      "confidence_interval": [
+        -186987.59741705804,
+        220621.09741705804
+      ],
+      "effect_size": 0.7413605550285306,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        5806.0,
+        530839.0
+      ],
+      "baseline_values": [
+        5029.0,
+        497982.5
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "response_time",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 3475.25,
+      "difference": 3475.25,
+      "ci_low": -32734.256946913833,
+      "ci_high": 39684.75694691383,
+      "confidence_interval": [
+        -32734.256946913833,
+        39684.75694691383
+      ],
+      "effect_size": 0.8623117260526535,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        19733.5,
+        95707.5
+      ],
+      "baseline_values": [
+        19108.0,
+        89382.5
+      ]
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "check_time",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C2",
+      "structured_id": "C4",
+      "metric": "rating_count",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "rule_compliance_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": -0.2272727272727273,
+      "difference": -0.2272727272727273,
+      "ci_low": -3.1150465309487947,
+      "ci_high": 2.6605010764033397,
+      "confidence_interval": [
+        -3.1150465309487947,
+        2.6605010764033397
+      ],
+      "effect_size": -0.7071067811865476,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        1.0,
+        0.5454545454545454
+      ],
+      "baseline_values": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "common_score",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "stability",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 1,
+      "estimate": -1.0,
+      "difference": -1.0,
+      "ci_low": -1.0,
+      "ci_high": -1.0,
+      "confidence_interval": [
+        -1.0,
+        -1.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        -1.0
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "forbidden_error_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "fact_overreach_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "missing_key_field_rate",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 1,
+      "estimate": 1.0,
+      "difference": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        1.0
+      ],
+      "baseline_values": [
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "rework_count",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "tokens",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 63778.5,
+      "difference": 63778.5,
+      "ci_low": -728663.017678639,
+      "ci_high": 856220.017678639,
+      "confidence_interval": [
+        -728663.017678639,
+        856220.017678639
+      ],
+      "effect_size": 0.7231159331356773,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        5662.0,
+        571615.0
+      ],
+      "baseline_values": [
+        4250.0,
+        445470.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "response_time",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 2094.0,
+      "difference": 2094.0,
+      "ci_low": -16634.9457811215,
+      "ci_high": 20822.9457811215,
+      "confidence_interval": [
+        -16634.9457811215,
+        20822.9457811215
+      ],
+      "effect_size": 1.004532971373562,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        14037.0,
+        50552.0
+      ],
+      "baseline_values": [
+        13417.0,
+        46984.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "check_time",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "rating_count",
+      "model_id": "model_a",
+      "scope": "model_a",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "rule_compliance_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 0.2,
+      "difference": 0.2,
+      "ci_low": -2.341240947234939,
+      "ci_high": 2.7412409472349393,
+      "confidence_interval": [
+        -2.341240947234939,
+        2.7412409472349393
+      ],
+      "effect_size": 0.7071067811865475,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        1.0,
+        1.0
+      ],
+      "baseline_values": [
+        1.0,
+        0.6
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "common_score",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "stability",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 1,
+      "estimate": 1.0,
+      "difference": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "confidence_interval": [
+        1.0,
+        1.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        0.0
+      ],
+      "baseline_values": [
+        -1.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "forbidden_error_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "fact_overreach_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "missing_key_field_rate",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "rework_count",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "tokens",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 55596.5,
+      "difference": 55596.5,
+      "ci_low": -659095.750897986,
+      "ci_high": 770288.750897986,
+      "confidence_interval": [
+        -659095.750897986,
+        770288.750897986
+      ],
+      "effect_size": 0.6989228349746726,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        5950.0,
+        490063.0
+      ],
+      "baseline_values": [
+        6601.0,
+        378219.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "response_time",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": -4693.5,
+      "difference": -4693.5,
+      "ci_low": -147263.47024224815,
+      "ci_high": 137876.47024224815,
+      "confidence_interval": [
+        -147263.47024224815,
+        137876.47024224815
+      ],
+      "effect_size": -0.2957805514459303,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        25430.0,
+        140863.0
+      ],
+      "baseline_values": [
+        41344.0,
+        134336.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "check_time",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "rating_count",
+      "model_id": "model_b",
+      "scope": "model_b",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "rule_compliance_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": -0.013636363636363669,
+      "difference": -0.013636363636363669,
+      "ci_low": -0.1869027918569281,
+      "ci_high": 0.15963006458420076,
+      "confidence_interval": [
+        -0.1869027918569281,
+        0.15963006458420076
+      ],
+      "effect_size": -0.7071067811865475,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        1.0,
+        0.7727272727272727
+      ],
+      "baseline_values": [
+        1.0,
+        0.8
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "common_score",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "stability",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 1,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        -0.5
+      ],
+      "baseline_values": [
+        -0.5
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "forbidden_error_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "fact_overreach_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "missing_key_field_rate",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 1,
+      "estimate": 0.5,
+      "difference": 0.5,
+      "ci_low": 0.5,
+      "ci_high": 0.5,
+      "confidence_interval": [
+        0.5,
+        0.5
+      ],
+      "effect_size": null,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "S03"
+      ],
+      "structured_values": [
+        1.0
+      ],
+      "baseline_values": [
+        0.5
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "rework_count",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "tokens",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 59687.5,
+      "difference": 59687.5,
+      "ci_low": -693879.3842883126,
+      "ci_high": 813254.3842883126,
+      "confidence_interval": [
+        -693879.3842883126,
+        813254.3842883126
+      ],
+      "effect_size": 0.7116434148089105,
+      "p_value": 0.5,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        5806.0,
+        530839.0
+      ],
+      "baseline_values": [
+        5425.5,
+        411844.5
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "response_time",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": -1299.75,
+      "difference": -1299.75,
+      "ci_low": -81949.20801168482,
+      "ci_high": 79349.70801168482,
+      "confidence_interval": [
+        -81949.20801168482,
+        79349.70801168482
+      ],
+      "effect_size": -0.14479688665913823,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        19733.5,
+        95707.5
+      ],
+      "baseline_values": [
+        27380.5,
+        90660.0
+      ]
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "check_time",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 0,
+      "estimate": null,
+      "difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "confidence_interval": [
+        null,
+        null
+      ],
+      "effect_size": null,
+      "p_value": null,
+      "adjusted_p_value": null,
+      "corrected_p_value": null,
+      "significant": false,
+      "task_ids": [],
+      "structured_values": [],
+      "baseline_values": []
+    },
+    {
+      "baseline_id": "C3",
+      "structured_id": "C4",
+      "metric": "rating_count",
+      "model_id": "pooled",
+      "scope": "pooled",
+      "n_pairs": 2,
+      "estimate": 0.0,
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "confidence_interval": [
+        0.0,
+        0.0
+      ],
+      "effect_size": 0.0,
+      "p_value": 1.0,
+      "adjusted_p_value": 1.0,
+      "corrected_p_value": 1.0,
+      "significant": false,
+      "task_ids": [
+        "B01",
+        "S03"
+      ],
+      "structured_values": [
+        0.0,
+        0.0
+      ],
+      "baseline_values": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "validity": [
+    {
+      "baseline_id": "C1",
+      "model_id": "model_a",
+      "significant": false,
+      "statistically_significant": false,
+      "rule_rate_improved": false,
+      "score_improved": null,
+      "practical_improvement": false,
+      "stability_ok": false,
+      "valid": false,
+      "reason": "primary difference is not statistically significant"
+    },
+    {
+      "baseline_id": "C1",
+      "model_id": "model_b",
+      "significant": false,
+      "statistically_significant": false,
+      "rule_rate_improved": true,
+      "score_improved": null,
+      "practical_improvement": true,
+      "stability_ok": true,
+      "valid": false,
+      "reason": "primary difference is not statistically significant"
+    },
+    {
+      "baseline_id": "C1",
+      "model_id": "pooled",
+      "significant": false,
+      "statistically_significant": false,
+      "rule_rate_improved": false,
+      "score_improved": null,
+      "practical_improvement": false,
+      "stability_ok": false,
+      "valid": false,
+      "reason": "primary difference is not statistically significant"
+    },
+    {
+      "baseline_id": "C2",
+      "model_id": "model_a",
+      "significant": false,
+      "statistically_significant": false,
+      "rule_rate_improved": true,
+      "score_improved": null,
+      "practical_improvement": true,
+      "stability_ok": false,
+      "valid": false,
+      "reason": "primary difference is not statistically significant"
+    },
+    {
+      "baseline_id": "C2",
+      "model_id": "model_b",
+      "significant": false,
+      "statistically_significant": false,
+      "rule_rate_improved": true,
+      "score_improved": null,
+      "practical_improvement": true,
+      "stability_ok": null,
+      "valid": false,
+      "reason": "primary difference is not statistically significant"
+    },
+    {
+      "baseline_id": "C2",
+      "model_id": "pooled",
+      "significant": false,
+      "statistically_significant": false,
+      "rule_rate_improved": true,
+      "score_improved": null,
+      "practical_improvement": true,
+      "stability_ok": false,
+      "valid": false,
+      "reason": "primary difference is not statistically significant"
+    },
+    {
+      "baseline_id": "C3",
+      "model_id": "model_a",
+      "significant": false,
+      "statistically_significant": false,
+      "rule_rate_improved": false,
+      "score_improved": null,
+      "practical_improvement": false,
+      "stability_ok": false,
+      "valid": false,
+      "reason": "primary difference is not statistically significant"
+    },
+    {
+      "baseline_id": "C3",
+      "model_id": "model_b",
+      "significant": false,
+      "statistically_significant": false,
+      "rule_rate_improved": true,
+      "score_improved": null,
+      "practical_improvement": true,
+      "stability_ok": true,
+      "valid": false,
+      "reason": "primary difference is not statistically significant"
+    },
+    {
+      "baseline_id": "C3",
+      "model_id": "pooled",
+      "significant": false,
+      "statistically_significant": false,
+      "rule_rate_improved": false,
+      "score_improved": null,
+      "practical_improvement": false,
+      "stability_ok": false,
+      "valid": false,
+      "reason": "primary difference is not statistically significant"
+    }
+  ],
+  "valid": false,
+  "metrics": [
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": null,
+      "hard_rule_adherence_rate": 1.0,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 3499.0,
+      "response_time_ms": 8580.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": null,
+      "hard_rule_adherence_rate": 1.0,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 4124.0,
+      "response_time_ms": 7147.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": null,
+      "hard_rule_adherence_rate": 1.0,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 4250.0,
+      "response_time_ms": 13417.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": null,
+      "hard_rule_adherence_rate": 1.0,
+      "common_total_score": null,
+      "multi_round_stability": null,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 5662.0,
+      "response_time_ms": 14037.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        }
+      ]
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": null,
+      "hard_rule_adherence_rate": 0.8,
+      "common_total_score": null,
+      "multi_round_stability": -1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 6738.0,
+      "response_time_ms": 43530.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 1,
+          "passed_check_count": 0
+        }
+      ]
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": null,
+      "hard_rule_adherence_rate": 0.8,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 5934.0,
+      "response_time_ms": 31069.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 1,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": null,
+      "hard_rule_adherence_rate": 1.0,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 6601.0,
+      "response_time_ms": 41344.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        }
+      ]
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": null,
+      "hard_rule_adherence_rate": 1.0,
+      "common_total_score": null,
+      "multi_round_stability": null,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 5950.0,
+      "response_time_ms": 25430.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": null,
+      "hard_rule_adherence_rate": 1.0,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 453508.0,
+      "response_time_ms": 60883.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 4,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 5,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 6,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 7,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 8,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 9,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": null,
+      "hard_rule_adherence_rate": 0.0,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "rework_count": null,
+      "token_count": 564335.0,
+      "response_time_ms": 53632.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": 1.0,
+          "check_count": 4,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": 1.0,
+          "check_count": 4,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": 1.0,
+          "check_count": 4,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 4,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": 1.0,
+          "check_count": 4,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 5,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 1,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 6,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 1,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 7,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 1,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 8,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 1,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 9,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 1,
+          "passed_check_count": 0
+        }
+      ]
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": null,
+      "hard_rule_adherence_rate": 1.0,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 0.0,
+      "rework_count": null,
+      "token_count": 445470.0,
+      "response_time_ms": 46984.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 4,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 5,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": 0.0,
+          "check_count": 5,
+          "passed_check_count": 5
+        },
+        {
+          "round_number": 6,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 7,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 8,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 9,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        }
+      ]
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": null,
+      "hard_rule_adherence_rate": 0.5454545454545454,
+      "common_total_score": null,
+      "multi_round_stability": -1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "rework_count": null,
+      "token_count": 571615.0,
+      "response_time_ms": 50552.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 4,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": 1.0,
+          "check_count": 4,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 5,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 6,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 7,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 1,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 8,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 9,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        }
+      ]
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": null,
+      "hard_rule_adherence_rate": 0.6,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "rework_count": null,
+      "token_count": 394470.0,
+      "response_time_ms": 134115.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 4,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 5,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 6,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 7,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 8,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": 1.0,
+          "check_count": 4,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 9,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        }
+      ]
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": null,
+      "hard_rule_adherence_rate": null,
+      "common_total_score": null,
+      "multi_round_stability": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 431630.0,
+      "response_time_ms": 125133.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 4,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 5,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 6,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 7,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 8,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 9,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        }
+      ]
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": null,
+      "hard_rule_adherence_rate": 0.6,
+      "common_total_score": null,
+      "multi_round_stability": -1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "rework_count": null,
+      "token_count": 378219.0,
+      "response_time_ms": 134336.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 4,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 5,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 6,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 7,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 8,
+          "hard_rule_adherence_rate": 0.0,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": 1.0,
+          "check_count": 4,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 9,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        }
+      ]
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": null,
+      "hard_rule_adherence_rate": 1.0,
+      "common_total_score": null,
+      "multi_round_stability": 0.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "rework_count": null,
+      "token_count": 490063.0,
+      "response_time_ms": 140863.0,
+      "check_time_ms": null,
+      "duplicate_round_numbers": [],
+      "rating_count": 0,
+      "rounds": [
+        {
+          "round_number": 1,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 2,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 3,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 4,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 5,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 6,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 7,
+          "hard_rule_adherence_rate": 1.0,
+          "forbidden_error_rate": 0.0,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 2,
+          "passed_check_count": 2
+        },
+        {
+          "round_number": 8,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        },
+        {
+          "round_number": 9,
+          "hard_rule_adherence_rate": null,
+          "forbidden_error_rate": null,
+          "fact_overreach_rate": null,
+          "key_field_missing_rate": null,
+          "check_count": 0,
+          "passed_check_count": 0
+        }
+      ]
+    }
+  ],
+  "round_metrics": [
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 1,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 1,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 2,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 1,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 2,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 1,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 3,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 1,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 1,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 1,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 1,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 1,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 3,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 1,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 2,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "B01",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 1,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 4,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 5,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 6,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 7,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 8,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C1",
+      "round_number": 9,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 1,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "check_count": 4,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "check_count": 4,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "check_count": 4,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 4,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "check_count": 4,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 5,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 1,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 6,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 1,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 7,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 1,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 8,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 1,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C2",
+      "round_number": 9,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 1,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 1,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 2,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 4,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 5,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 0.0,
+      "check_count": 5,
+      "passed_check_count": 5
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 6,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 7,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 8,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C3",
+      "round_number": 9,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 1,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 3,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 4,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "check_count": 4,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 5,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 6,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 7,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 1,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 8,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_a",
+      "condition_id": "C4",
+      "round_number": 9,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 1,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 3,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 4,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 5,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 6,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 7,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 8,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "check_count": 4,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C1",
+      "round_number": 9,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 1,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 2,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 3,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 4,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 5,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 6,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 7,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 8,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C2",
+      "round_number": 9,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 1,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 3,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 4,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 5,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 6,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 7,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 8,
+      "hard_rule_adherence_rate": 0.0,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": 1.0,
+      "check_count": 4,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C3",
+      "round_number": 9,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 1,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 2,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 3,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 4,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 5,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 6,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 7,
+      "hard_rule_adherence_rate": 1.0,
+      "forbidden_error_rate": 0.0,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 2,
+      "passed_check_count": 2
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 8,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    },
+    {
+      "task_id": "S03",
+      "model_id": "model_b",
+      "condition_id": "C4",
+      "round_number": 9,
+      "hard_rule_adherence_rate": null,
+      "forbidden_error_rate": null,
+      "fact_overreach_rate": null,
+      "key_field_missing_rate": null,
+      "check_count": 0,
+      "passed_check_count": 0
+    }
+  ],
+  "reliability": {
+    "weighted_kappa": null,
+    "kappa": null,
+    "overall_kappa": null,
+    "by_dimension": {
+      "task_completion": null,
+      "structure_clarity": null,
+      "expression_naturalness": null,
+      "style_consistency": null,
+      "constraint_fidelity": null
+    },
+    "dimension_kappas": {
+      "task_completion": null,
+      "structure_clarity": null,
+      "expression_naturalness": null,
+      "style_consistency": null,
+      "constraint_fidelity": null
+    },
+    "by_dimension_display": {
+      "任务完成度": null,
+      "结构与清晰度": null,
+      "表达自然度": null,
+      "风格一致性": null,
+      "约束与修改忠实度": null
+    },
+    "n_pairs": 0,
+    "weighting": "quadratic",
+    "before": {
+      "phase": "before",
+      "weighted_kappa": null,
+      "kappa": null,
+      "by_dimension": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "dimension_kappas": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "n_pairs": 0,
+      "pair_counts": {
+        "task_completion": 0,
+        "structure_clarity": 0,
+        "expression_naturalness": 0,
+        "style_consistency": 0,
+        "constraint_fidelity": 0
+      },
+      "weighting": "quadratic"
+    },
+    "after": {
+      "phase": "after",
+      "weighted_kappa": null,
+      "kappa": null,
+      "by_dimension": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "dimension_kappas": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "n_pairs": 0,
+      "pair_counts": {
+        "task_completion": 0,
+        "structure_clarity": 0,
+        "expression_naturalness": 0,
+        "style_consistency": 0,
+        "constraint_fidelity": 0
+      },
+      "weighting": "quadratic"
+    },
+    "pre_calibration": {
+      "phase": "before",
+      "weighted_kappa": null,
+      "kappa": null,
+      "by_dimension": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "dimension_kappas": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "n_pairs": 0,
+      "pair_counts": {
+        "task_completion": 0,
+        "structure_clarity": 0,
+        "expression_naturalness": 0,
+        "style_consistency": 0,
+        "constraint_fidelity": 0
+      },
+      "weighting": "quadratic"
+    },
+    "post_calibration": {
+      "phase": "after",
+      "weighted_kappa": null,
+      "kappa": null,
+      "by_dimension": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "dimension_kappas": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "n_pairs": 0,
+      "pair_counts": {
+        "task_completion": 0,
+        "structure_clarity": 0,
+        "expression_naturalness": 0,
+        "style_consistency": 0,
+        "constraint_fidelity": 0
+      },
+      "weighting": "quadratic"
+    },
+    "before_calibration": {
+      "phase": "before",
+      "weighted_kappa": null,
+      "kappa": null,
+      "by_dimension": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "dimension_kappas": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "n_pairs": 0,
+      "pair_counts": {
+        "task_completion": 0,
+        "structure_clarity": 0,
+        "expression_naturalness": 0,
+        "style_consistency": 0,
+        "constraint_fidelity": 0
+      },
+      "weighting": "quadratic"
+    },
+    "after_calibration": {
+      "phase": "after",
+      "weighted_kappa": null,
+      "kappa": null,
+      "by_dimension": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "dimension_kappas": {
+        "task_completion": null,
+        "structure_clarity": null,
+        "expression_naturalness": null,
+        "style_consistency": null,
+        "constraint_fidelity": null
+      },
+      "n_pairs": 0,
+      "pair_counts": {
+        "task_completion": 0,
+        "structure_clarity": 0,
+        "expression_naturalness": 0,
+        "style_consistency": 0,
+        "constraint_fidelity": 0
+      },
+      "weighting": "quadratic"
+    },
+    "weighted_kappa_before": null,
+    "weighted_kappa_after": null,
+    "calibration_change": null,
+    "calibration": {
+      "before": {
+        "phase": "before",
+        "weighted_kappa": null,
+        "kappa": null,
+        "by_dimension": {
+          "task_completion": null,
+          "structure_clarity": null,
+          "expression_naturalness": null,
+          "style_consistency": null,
+          "constraint_fidelity": null
+        },
+        "dimension_kappas": {
+          "task_completion": null,
+          "structure_clarity": null,
+          "expression_naturalness": null,
+          "style_consistency": null,
+          "constraint_fidelity": null
+        },
+        "n_pairs": 0,
+        "pair_counts": {
+          "task_completion": 0,
+          "structure_clarity": 0,
+          "expression_naturalness": 0,
+          "style_consistency": 0,
+          "constraint_fidelity": 0
+        },
+        "weighting": "quadratic"
+      },
+      "after": {
+        "phase": "after",
+        "weighted_kappa": null,
+        "kappa": null,
+        "by_dimension": {
+          "task_completion": null,
+          "structure_clarity": null,
+          "expression_naturalness": null,
+          "style_consistency": null,
+          "constraint_fidelity": null
+        },
+        "dimension_kappas": {
+          "task_completion": null,
+          "structure_clarity": null,
+          "expression_naturalness": null,
+          "style_consistency": null,
+          "constraint_fidelity": null
+        },
+        "n_pairs": 0,
+        "pair_counts": {
+          "task_completion": 0,
+          "structure_clarity": 0,
+          "expression_naturalness": 0,
+          "style_consistency": 0,
+          "constraint_fidelity": 0
+        },
+        "weighting": "quadratic"
+      }
+    }
+  },
+  "figures": [
+    "figures/workflow_comparison.png",
+    "figures/model_comparison.png",
+    "figures/round_stability.png",
+    "figures/error_classes.png",
+    "figures/resource_use.png"
+  ]
+}

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if index %}待评分样本{% else %}盲评分 · {{ sample.sample_id }}{% endif %}</title>
   <link rel="stylesheet" href="{{ url_for('static', path='rating.css') }}?v=2">
+  <link rel="stylesheet" href="{{ url_for('static', path='rating-layout.css') }}">
 </head>
 <body class="{% if not index %}rating-detail-page{% endif %}">
 <header class="topbar">

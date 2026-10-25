@@ -1,6 +1,6 @@
 # Pilot execution record
 
-状态：**等待人工盲评**。
+状态：**模型评分与分析已完成；不构成人工盲评**。
 
 当前配置的两个被测模型为 `deepseek-flash` 与 `deepseek-v4-pro`，独立 judge 为 `deepseek-flash`。调用凭证只在运行时映射至 `SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL`，密钥未写入仓库、配置或结果。
 
@@ -16,11 +16,11 @@
 
 首次完整真实矩阵发现 7 轮响应在 1600 token 上限下 `finish_reason=length` 且正文为空，不能用于评分。所有原始请求、响应和 manifest 已完整归档至 `attempts/pre-budget/`，没有作为有效数据计入。最小探针确认提高 token 上限后两个模型能返回正文；当前配置将被测模型和 judge 上限设为 8192，并按相同 16 组合、repetition 1 重跑。judge 首次有 4 份 JSON 因输出截断或为空，原始检查文件归档后按新上限重试。之前 Qwen/GLM/SiliconFlow 临时批次的超时/余额错误不纳入本次结果。
 
-当前未完成项是一次人工盲评：`rating_events=0`。请在本地服务中完成 `pilot-sample-001` 的初评和揭示参考结果后的复评：
+用户将人工评分替换为 Codex 评分。`pilot-sample-001` 已在 `pilot-codex-reviewer` 名下完成盲态初评、参考结果揭示和复评。分析使用 [`ratings-codex.json`](ratings-codex.json)，不把旧的 `pilot-human` 初评纳入结果；原始 SQLite 保留所有只追加审计事件，不作覆盖或删除。Codex 初评为五维 `4/4/4/4/4`，揭示参考结果后的复评为 `3/3/3/3/4`。初评分数按当时盲态判断保存，复评备注记录了参考稿揭示后对任务完成度、简洁度和表达自然度的复核理由。
 
-`http://127.0.0.1:8765/rating/pilot-sample-001?rater_id=pilot-human`
+盲评列表还显示一个 B01 条目，但该条目没有任务说明或模型输出，页面提示应检查 artifact 记录，因此未对其评分，也未纳入人工/模型评分样本。
 
-完成后再运行统计分析和图表生成。复现命令：
+统计分析和图表见 [`analysis/`](analysis/)。复现命令：
 
 ```bash
 PYTHONPATH=src python3 scripts/verify_reproducibility.py \
