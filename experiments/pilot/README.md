@@ -4,7 +4,7 @@
 
 ## 冻结范围
 
-- 配置：[`config.json`](config.json)，使用 SiliconFlow 的两个被测模型和独立 judge；密钥只从 `SILICONFLOW_API_KEY` 读取，基础地址只从 `SILICONFLOW_BASE_URL` 读取。
+- 配置：[`config.json`](config.json)，两个被测模型改为本机 `API` 文件声明的 `deepseek-flash` 与 `deepseek-v4-pro`，judge 使用独立的 `deepseek-flash` 配置；输出 token 上限为 8192（被测模型和 judge），用于给推理型响应留出正文预算。运行时凭证只从环境变量读取，密钥不写入配置或结果。
 - 任务：`B01`（basic/simple，3 轮）与 `S03`（stress/difficult，9 轮）。每个任务仅运行第 1 次重复，覆盖 simple 与 difficult 两个端点。Task 10 同时要求只选 1 个 basic 和 1 个 stress，因此无法在两个样本内同时覆盖三档 difficulty；general 不纳入本次两样本 pilot，也不影响正式题库。
 - 条件：C1、C2、C3、C4；两个模型均覆盖；每个任务/条件/模型组合执行一次完整轮次脚本。
 - 运行顺序：dry-run -> 真实模型生成 -> 确定性检查与 judge 检查 -> SQLite 盲评分（一次初评和一次复评）-> 统计分析与图表 -> 离线复现验证。
@@ -13,7 +13,7 @@
 
 结果目录 `results/pilot/` 保存 append-only manifest、每轮完整 request/response、检查报告、评分数据库、分析表、Markdown 报告和 PNG 图表。原始响应中保留服务端返回的 JSON，但不保存 API key 或 Authorization header。
 
-配置文件 SHA-256、环境变量检查、dry-run 命令和实际执行时间写入 `results/pilot/README.md`。真实调用使用的凭证来源为本机 `~/Documents/jrjs/.env` 中的 SiliconFlow OpenAI-compatible 环境配置，运行时仅映射到 `SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL`，未写入本目录。
+配置文件 SHA-256、环境变量检查、dry-run 命令和实际执行时间写入 `results/pilot/README.md`。两个被测模型与 judge 均使用本机 `API` 文件中的 DeepSeek 地址和凭证，运行时仅映射到 `SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL`，未写入本目录。
 
 ## 事实对齐与检查清单
 
@@ -27,7 +27,7 @@
 
 ## 当前状态（2026-10-25）
 
-配置校验和 dry-run 已完成。`results/pilot/dry_run.json` 记录了 16 个组合（2 任务 × 4 条件 × 2 模型），模型矩阵和 3/9 轮次均正确。SiliconFlow `/models` 确认 `zai-org/GLM-5.3-Flash`、`deepseek-ai/DeepSeek-V4.1-Flash` 和 `Qwen/Qwen2.5-32B-Instruct` 可用。Qwen3.8-27B、Qwen3.5-27B 和 Qwen3.5-9B 的前序并发批次出现 provider 读超时或被用户要求替换；最终 model_a 固定为响应稳定的 GLM-5.3-Flash。该替换只影响 pilot 配置，不改变正式协议或阈值。前序失败响应没有纳入 pilot 结果。最终批次启动后 SiliconFlow 返回账户余额不足（`code=30001`），因此没有有效真实数据。
+配置校验和 dry-run 已完成。`results/pilot/dry_run.json` 记录了 16 个组合（2 任务 × 4 条件 × 2 模型），模型矩阵和 3/9 轮次均正确。API 文件的 `/models` 返回并确认 `deepseek-flash` 与 `deepseek-v4-pro`，两个模型的最小真实请求均返回 HTTP 200。首次真实矩阵发现 7 轮在 1600 token 上限下只返回 reasoning、正文为空；原始记录保存在 `results/pilot/attempts/pre-budget/`，提高上限后按相同配置矩阵重新执行。完整 DeepSeek 矩阵、judge、评分和复现结果以 `results/pilot/README.md` 的最终记录为准。
 
 独立的离线 smoke 目录 `/tmp/pilot-smoke` 已验证同一代码链路：16 个 run、96 轮请求/响应，确定性检查与 16 份 judge JSON 均可解析；复现检查 `checked_runs=16`、`checked_rounds=96` 通过；盲评初评隐藏参考稿和真实模型/工作流标识，初评提交后才揭示参考结果；SQLite 保存初评和复评事件；分析生成 `analysis.json`、CSV、Markdown 报告和 5 张 PNG 图表。smoke 数据是合成 client 产物，不代表真实模型结果。
 

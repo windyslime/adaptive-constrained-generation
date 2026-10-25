@@ -4,27 +4,27 @@
   "models": [
     {
       "id": "model_a",
-      "name": "zai-org/GLM-5.3-Flash",
+      "name": "deepseek-flash",
       "platform": "siliconflow",
       "temperature": 0.7,
-      "max_output_tokens": 1600,
+      "max_output_tokens": 8192,
       "seeds": [101, 102, 103, 104, 105, 106, 107]
     },
     {
       "id": "model_b",
-      "name": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "name": "deepseek-v4-pro",
       "platform": "siliconflow",
       "temperature": 0.7,
-      "max_output_tokens": 1600,
+      "max_output_tokens": 8192,
       "seeds": [201, 202, 203, 204, 205, 206, 207]
     }
   ],
   "judge_model": {
     "id": "judge",
-    "name": "Qwen/Qwen2.5-32B-Instruct",
+    "name": "deepseek-flash",
     "platform": "siliconflow",
     "temperature": 0.0,
-    "max_output_tokens": 900,
+    "max_output_tokens": 8192,
     "seeds": [301]
   },
   "rounds": {"basic": 3, "stress": 9},

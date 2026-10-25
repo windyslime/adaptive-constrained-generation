@@ -1,18 +1,26 @@
 # Pilot execution record
 
-状态：**blocked before valid live dataset**。
+状态：**等待人工盲评**。
+
+当前配置的两个被测模型为 `deepseek-flash` 与 `deepseek-v4-pro`，独立 judge 为 `deepseek-flash`。调用凭证只在运行时映射至 `SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL`，密钥未写入仓库、配置或结果。
 
 已完成：
 
 - `experiments/pilot/config.json` 通过配置校验。
 - dry-run 矩阵为 16 个组合，见 [`dry_run.json`](dry_run.json)。
 - `PYTHONPATH=src python3 -m pytest -q`：全套测试通过。
-- SiliconFlow 模型目录确认 model_a（`zai-org/GLM-5.3-Flash`）、model_b（`deepseek-ai/DeepSeek-V4.1-Flash`）和 judge 可用；pilot 配置已记录此次执行性模型替换。
+- API 文件对应的 DeepSeek `/models` 返回并确认 `deepseek-flash` 与 `deepseek-v4-pro`；两个模型的最小真实请求均返回 HTTP 200。完整矩阵使用这两个模型，judge 使用独立的 `deepseek-flash` 配置。
+- 真实矩阵已完成：16 个 run、96 轮 request/response、确定性检查和 judge JSON 检查均通过；旧版运行器缺失的配置 SHA-256 已在结果元数据中补齐。
+- 复现验证已通过：`checked_runs=16`、`checked_rounds=96`、`checked_files=304`，输入和 artifact 两个范围均为 `ok=true`。
 - 离线 smoke 已验证确定性检查、judge JSON 解析、SQLite 初评/复评、盲评隐藏/揭示和分析图表生成；smoke 产物位于 `/tmp/pilot-smoke`，未纳入结果提交。
 
-此前 Qwen 系列 model_a 的并发批次出现 provider 读超时，且随后按用户要求更换模型；最终 pilot model_a 为 GLM-5.3-Flash，切换原因和模型选择只涉及执行可用性。切换前的临时目录已移出结果目录，避免将失败样本误计入分析。最终批次启动时 SiliconFlow 返回账户余额不足（`code=30001`），因此没有有效真实模型结果、人工评分或统计结论。
+首次完整真实矩阵发现 7 轮响应在 1600 token 上限下 `finish_reason=length` 且正文为空，不能用于评分。所有原始请求、响应和 manifest 已完整归档至 `attempts/pre-budget/`，没有作为有效数据计入。最小探针确认提高 token 上限后两个模型能返回正文；当前配置将被测模型和 judge 上限设为 8192，并按相同 16 组合、repetition 1 重跑。judge 首次有 4 份 JSON 因输出截断或为空，原始检查文件归档后按新上限重试。之前 Qwen/GLM/SiliconFlow 临时批次的超时/余额错误不纳入本次结果。
 
-复现命令（待真实运行完成后执行）：
+当前未完成项是一次人工盲评：`rating_events=0`。请在本地服务中完成 `pilot-sample-001` 的初评和揭示参考结果后的复评：
+
+`http://127.0.0.1:8765/rating/pilot-sample-001?rater_id=pilot-human`
+
+完成后再运行统计分析和图表生成。复现命令：
 
 ```bash
 PYTHONPATH=src python3 scripts/verify_reproducibility.py \
