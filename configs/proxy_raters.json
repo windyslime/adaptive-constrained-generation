@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "proxy_raters": [
+    {
+      "id": "proxy_deepseek",
+      "name": "deepseek-flash",
+      "platform": "deepseek",
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "seeds": [401]
+    },
+    {
+      "id": "proxy_qwen",
+      "name": "Qwen/Qwen3.8-27B",
+      "platform": "siliconflow",
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "seeds": [402]
+    }
+  ]
+}

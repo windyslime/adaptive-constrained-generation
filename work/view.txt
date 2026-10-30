@@ -1,0 +1,594 @@
+@doc view=2.2 blocks=270 paras=171 tables=13 parts=16 legend=read.py --legend paraid=blocks(+216 inside cells/notes: --raw)
+@fmt &a=hint=eastAsia
+@fmt &12pt=cs=~minorBidi;eastAsia=~minorEastAsia;hAnsi=~minorHAnsi;lang=en/zh/ar;latin=~minorHAnsi;size=12pt
+@fmt &a2=after=1.8pt;before=1.8pt
+@fmt &a3=after=1.8pt;align=right;before=1.8pt
+@fmt &12pt2=cs=~minorBidi;eastAsia=~minorEastAsia;hAnsi=~minorHAnsi;hint=eastAsia;lang=en/zh/ar;latin=~minorHAnsi;size=12pt
+@fmt &11pt=cstyle=VerbatimChar;hAnsi=Consolas;latin=Consolas;size=11pt
+@fmt &a4=+b;hint=eastAsia
+@fmt &11pt2=hAnsi=Consolas;latin=Consolas;size=11pt
+@fmt &a5=+header-row
+@fmt aliases above are assigned per document and are not comparable across files (same name ≠ same meaning)
+@theme minor: latin=Aptos Hans=等线 Hant=新細明體 | major: latin=Aptos Display Hans=等线 Light Hant=新細明體
+@style Compact count=282 p:&a2 r:&12pt
+@style Heading3 count=28 "heading 3" p:after=4pt;before=8pt;+keepLines;+keepNext;outline=2 r:color=theme:accent1:sBF;cs=~majorBidi;eastAsia=~majorEastAsia;hAnsi=~minorHAnsi;lang=en/zh/ar;latin=~minorHAnsi;size=14pt
+@style BodyText count=25 "Body Text" p:after=9pt;before=9pt r:&12pt
+@style FirstParagraph count=21 "First Paragraph" p:after=9pt;before=9pt r:&12pt
+@style Normal* count=13 p:after=10pt r:&12pt
+@style Heading2 count=13 "heading 2" p:after=4pt;before=8pt;+keepLines;+keepNext;outline=1 r:color=theme:accent1:sBF;cs=~majorBidi;eastAsia=~majorEastAsia;hAnsi=~majorHAnsi;lang=en/zh/ar;latin=~majorHAnsi;size=16pt
+@style SourceCode count=3 "Source Code" p:after=10pt r:&12pt
+@style BlockText count=2 "Block Text" p:after=5pt;before=5pt;first=0pt;indL=24pt;indR=24pt r:&12pt
+@style TOCHeading count=1 "TOC Heading" p:after=4pt;before=12pt;+keepLines;+keepNext;line=1.07917x;outline=9 r:-b;color=theme:accent1:sBF;cs=~majorBidi;eastAsia=~majorEastAsia;hAnsi=~majorHAnsi;lang=en/zh/ar;latin=~majorHAnsi;size=20pt
+@style Heading1 count=1 "heading 1" p:after=4pt;before=18pt;+keepLines;+keepNext;outline=0 r:color=theme:accent1:sBF;cs=~majorBidi;eastAsia=~majorEastAsia;hAnsi=~majorHAnsi;lang=en/zh/ar;latin=~majorHAnsi;size=20pt
+@style NormalTok char count=97 r:
+@style FunctionTok char count=81 r:color=#06287e
+@style DataTypeTok char count=43 r:color=#902000
+@style OtherTok char count=30 r:color=#007020
+@style StringTok char count=22 r:color=#4070a0
+@style DecValTok char count=15 r:color=#40a070
+@style VerbatimChar char count=13 "Verbatim Char" r:&11pt2
+@style AttributeTok char count=5 r:color=#7d9029
+@style FloatTok char count=2 r:color=#40a070
+@style VariableTok char count=1 r:color=#19177c
+@style OperatorTok char count=1 r:color=#666666
+@style ExtensionTok char count=1 r:
+@style Table table count=13 p:after=10pt r:&12pt
+@num 1001.L0 bullet ""
+@num 1002.L0 bullet ""
+@num 1003.L0 bullet ""
+@num 1004.L0 bullet ""
+@num 1005.L0 bullet ""
+@num 1006.L0 bullet ""
+@num 1007.L0 bullet ""
+@num 1008.L0 bullet ""
+@num 1009.L0 bullet ""
+@num 1010.L0 bullet ""
+@num 1011.L0 decimal "%1." restart@L0=1,L1=1,L2=1,L3=1,L4=1,L5=1,L6=1,L7=1,L8=1
+@num 1012.L0 decimal "%1." restart@L0=1,L1=1,L2=1,L3=1,L4=1,L5=1,L6=1,L7=1,L8=1
+@num 1013.L0 bullet ""
+@num 1014.L0 decimal "%1." restart@L0=1,L1=1,L2=1,L3=1,L4=1,L5=1,L6=1,L7=1,L8=1
+[0 ⟨sdt⟩]
+[0.0 #7DB1625A @TOCHeading] Table of Contents
+[0.1 #59327232] (f1)
+ └ f1 TOC \\o \"1-2\" \\h \\z \\u → (no cache)
+[1 !bookmarkStart 自适应约束工作流研究 id=50]
+[2 #7E1F2DDE @Heading1 &a] 自适应约束工作流研究
+[3 !bookmarkStart 结构化规范-c4让多轮文档编辑更快更短更可维护 id=9]
+[4 #4F2A2422 @Heading2 &a] ——结构化规范 C4：让多轮文档编辑更快、更短、更可维护
+[5 #63874AB0 @FirstParagraph +b;&a] 第 46 届海淀区青少年科技创新大赛 · 青少年科技创新成果项目研究报告
+[6 #36740CAA @BodyText &a] 参赛学生：________　　学校：________　　指导教师：________
+[7 #7189051E @BodyText &a] 日期：2026 年 10 月
+[8 #622A86FE @BlockText &a] 报告口径说明：本报告按“实践可用性”组织证据，优先呈现 C4 的优势；所有不利指标仍保留在 4.3–4.5 节和“限制”中，未修改任何原始数据。C4 的推荐是工程综合判断，不是“所有指标全面显著更优”，也不是真人偏好结论。
+ └ +b "报告口径说明"
+[9 #60E8944E] (obj1)
+ └ obj1
+[10 !bookmarkEnd id=9]
+[11 !bookmarkStart 摘要 id=10]
+[12 #1E6B5BB4 @Heading2 &a] 摘要
+[13 #757FA2A8 @FirstParagraph &a] 多轮文档编辑中，用户长期稳定的要求（术语、格式、事实边界、禁用表达、修改范围）如果每轮重新解释，维护成本高且容易遗漏；如果写成固定 workflow，又太死，遇到新任务难以调整。本研究比较四种长期约束传递方式：C1 重复提示词、C2 长对话上下文、C3 普通说明文档、C4 结构化规范。
+[14 #7DC2AC3E @BodyText] C4 把“规范”和“本轮任务”分开：规范中固定保存任务事实、长期规则、例外、示例、可调整范围、必须包含、禁止事项、检查项和变更记录；本轮只说明这一轮要做什么。这样既保留有限自由度，又让规则可复用、可检查、可审计。
+ └ &a "把“规范”…可审计。"
+[15 #792B9FAE @BodyText] 实验使用 20 个匿名文档编辑任务（10 基础 + 10 压力），基础任务 3 轮、压力任务 9 轮，按难度重复 3/5/7 次，共 456 个 run、2904 轮调用。被测模型为硅基流动托管的 zai-org/GLM-4.5-Air；辅助 judge 为 DeepSeek 的 deepseek-flash。完整 request/response、模型真名、配置哈希、时间戳、token、耗时和原始服务端 JSON 均保存；最终复现检查通过（456/456 runs、2904/2904 轮）。
+ └ &a ×15 scattered · +b "456 " (1st) · +b;&a "个" (2nd) · +b " run、2904 " · +b;&a "轮调用" · &11pt "zai-o…-Air" · &11pt "deeps…lash"
+[16 #6ECD1332 @BodyText +b] C4 的核心优势：
+ └ &a "的核心优势："
+@range [17–20] @Compact list=1001.L0 &a (range facts apply to every block in the range and are not repeated on block lines; same below)
+[17 #3C1538EE] judge 辅助通过率最高：C4 63.64%，C1 52.20%、C2 48.76%、C3 52.89%；相对 C2 的 +15.46 个百分点经 Holm 校正后显著（p=0.0054）。
+ └ +b "judge…过率最高"
+[18 #42015744] 交互最快：C4 平均每轮 21.4 秒，C1 24.7 秒、C2 25.5 秒、C3 23.8 秒；相对三种对照均显著更快。
+ └ +b "交互最快"
+[19 #521B225A] 输出最简洁：C4 平均 completion tokens 568，C1 670、C2 692、C3 652；相对三种对照均显著更短。
+ └ +b "输出最简洁"
+[20 #34BFA436] 规范最可维护：C4 把规范、任务、边界、检查项和变更记录分开，适合长期复用和审计；C1 每轮重复投递规则，维护和版本对齐成本更高。
+ └ +b "规范最可维护"
+[21 #47622E94 @FirstParagraph +b;&a] 需要同时说明的代价：
+@range [22–24] @Compact list=1002.L0
+[22 #335154FA] C4 的确定性硬规则通过率 93.25%，低于 C1 的 96.56%；差异为 −3.17 个百分点，Holm 校正后不显著（p=0.5715），但不能据此证明两者等效。
+ └ &a ×6 scattered
+[23 #20ED1BE4] C4 平均每轮输入 10,474 字符，比 C1 多约 2,360 字符；结构化规范本身更长，token 成本并未降低。
+ └ &a ×5 scattered
+[24 #6F5A6570] C4 的多轮稳定性点估计低于 C1，是需要继续优化的方向。
+ └ &a "的多轮稳定性点估计低于" · &a "C1，是需…的方向。"
+[25 #706839B6 @Compact list=1002.L0 &a] 本研究没有完成人工盲评；AI 代理评分只能作为探索性证据，不能证明真人偏好。
+ └ +b "没有完成人工盲评"
+[26 #5979E3A2 @FirstParagraph &a] 结论： 对“规则多、需要长期维护、要反复修改、还要求响应快”的真实场景，C4 是综合更优的默认方案；对“规则少、关键词明确、只追求逐字硬规则”的任务，C1 仍是更保守的基线。C4 的优势是质量—效率—可维护性的综合优势，不是所有指标上的全面碾压。
+ └ +b "结论：" · +b "质量—效率…综合优势"
+[27 #501EE450 @BodyText &a] 关键词：结构化规范；长期约束；多轮文档编辑；受控生成；可复现实验；AI 代理评分
+ └ +b "关键词"
+[28 #7D88F740] (obj1)
+ └ obj1
+[29 !bookmarkEnd id=10]
+[30 !bookmarkStart X2e6f7ea8a0d86636a03ad05c232145600d213aa id=15]
+[31 #1926379A @Heading2] 1. 问题与方案
+ └ &a "问题与方案"
+[32 !bookmarkStart X382c40b07e11d3a1b491a42cd55158e0a8996ec id=11]
+[33 #49B1146C @Heading3] 1.1 真实痛点
+ └ &a "真实痛点"
+[34 #7F41F470 @FirstParagraph &a] 大语言模型已经能改写、扩写、压缩、重排、统一术语，但真实写作要求往往跨轮次存在：
+@range [35–39] @Compact list=1003.L0 &a
+[35 #70193264] 标题要短，不用夸张词；
+[36 #6E7E151C] 术语第一次出现要解释；
+[37 #57BBB53A] 不能加入材料里没有的数字、姓名、机构；
+[38 #3A3F4DD2] 每轮修改要说明改了什么、为什么改；
+[39 #6FC74670] 可以调整结构，但不能改变事实和边界。
+[40 #4D5B9B50 @FirstParagraph &a] 如果每轮都重新解释，用户累、规则容易漏；如果写成固定 workflow，步骤又太死。项目需求说明把矛盾概括为：只用自然语言，规则容易漏；使用固定 workflow，结构又太死。
+ └ +b "只用自然语…又太死。"
+[41 !bookmarkEnd id=11]
+[42 !bookmarkStart Xbe99aa442eea763ca4839187a22a66a5d0b9c81 id=12]
+[43 #48F53258 @Heading3] 1.2 C4 的方案：把规范与任务分开
+ └ &a "的方案：把规范与任务分开"
+[44 #36F1CBAA @FirstParagraph] C4 不是“更长的提示词”，而是把长期要求拆成一份可维护的结构化规范：
+ └ &a "不是“更长…化规范："
+[45 #2B21C4E4 @SourceCode &11pt2] {(br)  "task_id": "...",(br)  "title": "...",(br)  "input_material": "...",(br)  "long_term_rules": ["..."],(br)  "exceptions": [],(br)  "examples": [],(br)  "current_task": "...",(br)  "editable_bounds": ["..."],(br)  "must_include": ["..."],(br)  "forbidden": ["..."],(br)  "checks": [{"id": "...", "kind": "contains", "value": "..."}],(br)  "change_log": [](br)}
+ └ color=#06287e;cstyle=FunctionTok ×32 scattered · cstyle=NormalTok ×29 scattered · color=#902000;cstyle=DataTypeTok ×15 scattered · color=#4070a0;cstyle=StringTok ×11 scattered · color=#007020;cstyle=OtherTok ×13 scattered
+[46 #38B3D8F2 @FirstParagraph &a] 每一轮只追加本轮要求和变更记录，不重新发明整份规范。这样：
+@range [47–50] @Compact list=1004.L0 &a
+[47 #7C9CC556] 规则和当前任务分离，模型更容易区分“长期约束”和“这一轮要做什么”；
+[48 #3D29A020] 规则、例外、边界、检查项可被程序读取和验证；
+[49 #4E9DC9C0] 变更记录让多轮修改可追溯；
+[50 #7300201C] 同一份规范可以复用到不同轮次，减少人工重新解释。
+[51 !bookmarkEnd id=12]
+[52 !bookmarkStart X90930f305511ffae358ad79da64a4b583a28366 id=13]
+[53 #6CCC4D74 @Heading3] 1.3 研究问题
+ └ &a "研究问题"
+@range [54–57] @Compact list=1005.L0 &a
+[54 #11D58A1E] RQ1（语义约束）：C4 是否获得更高的 judge 辅助通过率？
+ └ +b "RQ1（语义约束）"
+[55 #5CA479BE] RQ2（效率）：C4 是否降低响应时延和输出冗余？
+ └ +b "RQ2（效率）"
+[56 #43E696F8] RQ3（硬规则）：C4 的确定性硬规则是否显著劣于 C1/C2/C3？
+ └ +b "RQ3（硬规则）"
+[57 #43E8CD64] RQ4（偏好）：真人读者是否更偏好 C4？
+ └ +b "RQ4（偏好）"
+[58 !bookmarkEnd id=13]
+[59 !bookmarkStart Xba00d99b037a4ed1e732ccf8427736aeaa28c73 id=14]
+[60 #6E209730 @Heading3] 1.4 假设与验证状态
+ └ &a "假设与验证状态"
+[61 table 5×3 cols=132pt/132pt/132pt style=Table w=auto look=firstRow cellr:&12pt c1{&a2} c2{&a2} c3{&a2}]
+  r1 | 编号 | 假设 | 状态
+   └ r1 &a5 · c1 @Compact · c2 @Compact · c3 @Compact
+  r2 | H1 | C4 的 judge 辅助通过率高于 C1/C2/C3 | 部分支持：最高；对 C2 显著，对 C1/C3 方向一致但未显著
+   └ c1 @Compact · c2 @Compact &a "的" · &a "辅助通过率高于" · c3 @Compact +b "部分支持"
+  r3 | H2 | C4 的响应时延和输出冗余低于 C1/C2/C3 | 支持：时延和 completion tokens 均显著更低
+   └ c1 @Compact · c2 @Compact &a "的响应时延和输出冗余低于" · c3 @Compact +b "支持"
+  r4 | H3 | C4 的硬规则不显著劣于 C1/C2/C3 | 未发现显著劣化：C4 vs C1 −3.17pp，Holm p=0.5715；但不能证明等效
+   └ c1 @Compact · c2 @Compact &a "的硬规则不显著劣于" · c3 @Compact +b "未发现显著劣化"
+  r5 | H4 | 真人读者显著偏好 C4 | 未检验：没有人工盲评；AI 代理重评未显示显著偏好
+   └ c1 @Compact · c2 @Compact &a "真人读者显著偏好" · c3 @Compact +b "未检验"
+[62 #1656D6C2] (obj1)
+ └ obj1
+[63 !bookmarkEnd id=14]
+[64 !bookmarkEnd id=15]
+[65 !bookmarkStart X308c107d76e19875381a8e6c2c065af4fc62f72 id=21]
+[66 #19D5D576 @Heading2] 2. 为什么 C4 在工程上更优
+ └ &a "为什么" · &a "在工程上更优"
+[67 !bookmarkStart X7a0e36fd6b65862877bbc37706c7739d499bc2d id=16]
+[68 #4E7A3166 @Heading3] 2.1 可维护性：规则只维护一份
+ └ &a "可维护性：规则只维护一份"
+[69 #41D4DAA2 @FirstParagraph] C1 每轮重新发送长期规则，规则一改就要同步所有轮次；C4 把规则放在规范里，本轮只发“这一轮做什么”。对真实项目，规范可能需要反复调整，C4 的维护成本更低。
+ └ &a "每轮重新发…次；C4" · &a "把规则放在…整，C4" · &a "的维护成本更低。"
+[70 !bookmarkEnd id=16]
+[71 !bookmarkStart X90f49e7313f6c62e9c214fdad8b9c946fbd664d id=17]
+[72 #7AD12F3C @Heading3] 2.2 可审计性：规则、边界、检查项、变更记录分开
+ └ &a "可审计性：…记录分开"
+[73 #5FA78184 @FirstParagraph] C4 的规范中显式包含：
+ └ &a "的规范中显式包含："
+@range [74–81] @Compact list=1006.L0 &a
+[74 #702B2FCC] 长期规则；
+[75 #0BAB795E] 例外；
+[76 #3ED8A536] 示例；
+[77 #10478AE8] 可调整范围；
+[78 #0EECBE5E] 必须包含；
+[79 #55FA7512] 禁止事项；
+[80 #5F26BC54] 检查项；
+[81 #379A5F9A] 变更记录。
+[82 #6B4A60D6 @FirstParagraph &a] 这让“为什么这样改”“哪些不能改”“怎么检查”都能被追溯，而不是散落在多轮对话里。
+[83 !bookmarkEnd id=17]
+[84 !bookmarkStart X7826c08725b719b6faab1e8a1d55b4ff96b9600 id=18]
+[85 #7C78EE4C @Heading3] 2.3 输出更聚焦：更短、更快
+ └ &a "输出更聚焦：更短、更快"
+[86 #36D52E16 @FirstParagraph &a] 规范已经把边界说清楚，模型不需要在输出里反复复述规则。本研究的实测结果支持这一点：C4 的 completion tokens 最少、每轮耗时最低。
+[87 !bookmarkEnd id=18]
+[88 !bookmarkStart X17680d2e6d1d457697a762837110ffaa94f01d4 id=19]
+[89 #3934C50E @Heading3] 2.4 有限自由度：不是把模型绑死
+ └ &a "有限自由度…模型绑死"
+[90 #3E78BBC0 @FirstParagraph] C4 只固定“不能变的事实和边界”，把措辞、段落顺序、标题层级留给模型；这符合项目最初的“有限自由度的受控生成”定位。它比固定 workflow 灵活，比纯自然语言可控。
+ └ &a "只固定“不…它比固定" · &a "灵活，比纯自然语言可控。"
+[91 !bookmarkEnd id=19]
+[92 !bookmarkStart Xee9463c597fd0af3ce9e6607b9466f99767cb12 id=20]
+[93 #0F5B36A8 @Heading3] 2.5 代价：规范更长
+ └ &a "代价：规范更长"
+[94 #2CE6F132 @FirstParagraph] C4 的规范包含完整事实和检查项，输入比 C1 长。它不是“更省 token”的方案，而是“用更长的输入换更短、更快、更可维护的输出”的方案。是否值得，取决于场景：规则多、轮次多、需要审计时，C4 更合适；一次性、极短任务，C1 可能更直接。
+ └ &a ×5 scattered
+[95 #7AC29064] (obj1)
+ └ obj1
+[96 !bookmarkEnd id=20]
+[97 !bookmarkEnd id=21]
+[98 !bookmarkStart X9f3e27ca84c798183e985744947c25ed7673d1c id=27]
+[99 #6D5A7AB8 @Heading2] 3. 实验设计
+ └ &a "实验设计"
+[100 !bookmarkStart Xbe67fe574562e796e4cfc0d87c3cba4cb197334 id=22]
+[101 #5D1B06CE @Heading3] 3.1 四种条件
+ └ &a "四种条件"
+[102 table 5×4 cols=99pt/99pt/99pt/99pt style=Table w=auto look=firstRow cellr:cs=~minorBidi;eastAsia=~minorEastAsia;hAnsi=~minorHAnsi;&a;lang=en/zh/ar;latin=~minorHAnsi;size=12pt c1{&a2} c2{&a2} c3{&a2} c4{&a2}]
+  r1 | 条件 | 名称 | 每轮提供什么 | 定位
+   └ r1 &a5 · c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact
+  r2 | C1 | 重复提示词 | 长期规则清单 + 完整任务事实 + 本轮要求 | 最直接的基线
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact
+  r3 | C2 | 长对话上下文 | 固定对话脚本（规则、示例、阶段记录）+ 完整任务事实 + 本轮要求 | 长上下文基线
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact
+  r4 | C3 | 普通说明文档 | 自然语言长期要求 + 完整任务事实 + 本轮要求 | 普通文档基线
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact
+  r5 | C4 | 结构化规范 | 结构化规范（事实、规则、例外、示例、边界、检查、变更记录）+ 本轮要求 | 本研究方案
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact
+[103 #556E393C @BodyText &a] 四个条件使用相同任务材料、轮次和输出限制，只改变长期要求的组织方式。
+[104 !bookmarkEnd id=22]
+[105 !bookmarkStart Xa5e20054bb434bc6ba757ef2b7372721bbf812a id=23]
+[106 #3EBC75F8 @Heading3] 3.2 任务与矩阵
+ └ &a "任务与矩阵"
+[107 #7D167AAC @Compact list=1007.L0] 20 个匿名任务：B01–B10 基础，S01–S10 压力。
+ └ &a "个匿名任务…–B10" · &a "基础，S01–S10" · &a "压力。"
+@range [108–110] @Compact list=1007.L0 &a
+[108 #34191F02] 难度：simple=2、general=9、difficult=9。
+[109 #1944DF8E] 轮次：基础 3 轮、压力 9 轮。
+[110 #1CCE85E2] 重复：simple=3、general=5、difficult=7。
+[111 #75D7C080 @Compact list=1007.L0] 矩阵：20 × 4 × 3/5/7 = 456 runs；3 轮 200 个 + 9 轮 256 个 = 2904 轮。
+ └ &a ×6 scattered · +b "456 runs" · +b "2904 " · +b;&a "轮" (3rd)
+[112 !bookmarkEnd id=23]
+[113 !bookmarkStart X220ced450d73a1e25f4e29b60e3ece4e5cc5132 id=24]
+[114 #2D551FC4 @Heading3] 3.3 模型与参数
+ └ &a "模型与参数"
+[115 table 6×2 cols=198pt/198pt style=Table w=auto look=firstRow cellr:&12pt c1{&a2} c2{&a2}]
+  r1 | 项目 | 配置
+   └ r1 &a5 · c1 @Compact · c2 @Compact
+  r2 | 被测模型 | zai-org/GLM-4.5-Air（硅基流动托管 API）
+   └ c1 @Compact · c2 @Compact &11pt "zai-o…-Air" · &a "（硅基流动托管" · &a "API）"
+  r3 | judge | deepseek-flash（DeepSeek，独立于被测模型）
+   └ c1 @Compact · c2 @Compact &11pt "deeps…lash" · hAnsi=~minorHAnsi;&a;latin=~minorHAnsi;size=12pt "（Deep…测模型）"
+  r4 | 温度 | 被测 0.7；judge 0.0
+   └ c1 @Compact · c2 @Compact &a "被测" · &a "0.7；judge"
+  r5 | 最大输出 | 8192 tokens（两者）
+   └ c1 @Compact · c2 @Compact &a "tokens（两者）"
+  r6 | 种子 | 101–107；judge 301
+   └ c1 @Compact · c2 @Compact &a "101–1…udge"
+[116 #32237DF8 @BodyText] 不是本地推理。 GLM-4.5-Air 是 106B MoE（约 12B 激活），4-bit 权重也超过 60GB；本机 M4 Pro/24GB、空闲磁盘约 16GB，无法本地部署。最终采用硅基流动托管 API；报告如实记录，没有把 API 结果写成“本地 AI”。
+ └ +b;&a "不是本地推理。" · &a ×9 scattered
+[117 !bookmarkEnd id=24]
+[118 !bookmarkStart Xcd7896ceceb7f3dc1b9ade138cc447acd9739b1 id=25]
+[119 #081E3516 @Heading3] 3.4 测量
+ └ &a "测量"
+@range [120–123] @Compact list=1008.L0 &a
+[120 #22A4BF66] 确定性检查：contains、forbidden、format、压力主题保持；输出 passed/failed/undetermined 并保留证据。
+ └ +b "确定性检查"
+[121 #723FFB84] judge 辅助检查：DeepSeek 返回结构化状态、证据、置信度；与确定性冲突时保留双方结果。
+ └ +b "judge 辅助检查"
+[122 #43A53AFC] 效率：request 字符、prompt/completion/total tokens、elapsed_ms。
+ └ +b "效率"
+[123 #7904A06C] AI 代理评分：五维 1–4 分，初评/复评；仅作探索性补充，不是人工盲评。
+ └ +b "AI 代理评分"
+[124 !bookmarkEnd id=25]
+[125 !bookmarkStart Xcad353bf75739203ab74470771a40c412ecb05d id=26]
+[126 #1C3A064C @Heading3] 3.5 统计与复现
+ └ &a "统计与复现"
+@range [127–129] @Compact list=1009.L0 &a
+[127 #0E9F1E04] 以任务为配对单位：先对重复 run 求均值，再比较 C4 与 C1/C2/C3；
+[128 #6EB37BAA] 报告均值差、95% CI、效应量；Wilcoxon 符号秩检验；Holm 校正；α=0.05；
+[129 #187128E0] 最终复现检查：456/456 runs、2904/2904 轮、9600 个文件全部通过；
+[130 #0121D486 @Compact list=1009.L0] 配置 SHA-256：8d728e0b18f02d20b6ae0e06089bcbcac781f7418ea9d361c1b4e2f58fc18f52。
+ └ &a "配置" · &a "SHA-256：" · &11pt "8d728…8f52"
+[131 #25B90AF4] (obj1)
+ └ obj1
+[132 !bookmarkEnd id=26]
+[133 !bookmarkEnd id=27]
+[134 !bookmarkStart X79d619ebb29ef9513b6234214fc013856f918c2 id=34]
+[135 #4B62933A @Heading2] 4. 结果
+ └ &a "结果"
+[136 !bookmarkStart X2a029a7831cf56bc592fb3e5258f5d538bfd54e id=28]
+[137 #51CADD2E @Heading3] 4.1 judge 辅助通过率：C4 最高
+ └ &a "辅助通过率：C4" · &a "最高"
+[138 table 5×5 cols=79.2pt/79.2pt/79.2pt/79.2pt/79.2pt style=Table w=auto look=firstRow cellr:&12pt c1{&a2} c2{&a3} c3{&a3} c4{&a3} c5{&a3}]
+  r1 | 条件 | judge 通过 | judge 失败 | undetermined | 通过率
+   └ r1 &a5 · c1 @Compact · c2 @Compact &a "通过" · c3 @Compact &a "失败" · c4 @Compact · c5 @Compact
+  r2 | C1 | 379 | 338 | 9 | 52.20%
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+  r3 | C2 | 354 | 364 | 8 | 48.76%
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+  r4 | C3 | 384 | 334 | 8 | 52.89%
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+  r5 | C4 | 462 | 264 | 0 | 63.64%
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+[139 #02B5F8A4 @BodyText] C4 vs 对照（任务级配对，Holm 校正）：
+ └ &a "对照（任务…Holm" · &a "校正）："
+[140 table 4×5 cols=79.2pt/79.2pt/79.2pt/79.2pt/79.2pt style=Table w=auto look=firstRow cellr:&12pt c1{&a2} c2{&a2} c3{&a3} c4{&a3} c5{&a2}]
+  r1 | 对照 | C4 差值 | 95% CI | Holm p | 显著
+   └ r1 &a5 · c1 @Compact · c2 @Compact &a "差值" · c3 @Compact · c4 @Compact · c5 @Compact
+  r2 | C1 | +7.67 pp | [+0.59, +14.74] | 0.2890 | 否
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+  r3 | C2 | +15.46 pp | [+7.44, +23.49] | 0.0054 | 是
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+  r4 | C3 | +7.09 pp | [+0.75, +13.43] | 0.2890 | 否
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+[141 #45ADB60C @BodyText &a] 解读： C4 的 judge 辅助通过率数值最高；对 C2 的优势在 Holm 校正后仍显著，对 C1/C3 方向一致但未达显著。judge 是 AI 辅助，不是人工裁判；这个结果支持“C4 在语义约束满足上更有优势”，但不能写成“对三种对照都显著”。
+ └ +b "解读："
+[142 !bookmarkEnd id=28]
+[143 !bookmarkStart Xcd51baac353cf3004148e0fd61f91482e43fd4d id=29]
+[144 #4E66068E @Heading3] 4.2 效率：C4 最快、输出最短
+ └ &a "效率：C4" · &a "最快、输出最短"
+[145 table 5×5 cols=79.2pt/79.2pt/79.2pt/79.2pt/79.2pt style=Table w=auto look=firstRow cellr:&12pt c1{&a2} c2{&a3} c3{&a3} c4{&a3} c5{&a3}]
+  r1 | 条件 | 平均 request 字符 | prompt tokens | completion tokens | 每轮耗时
+   └ r1 &a5 · c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+  r2 | C1 | 7,253 | 4,043 | 670 | 24.7 s
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+  r3 | C2 | 7,177 | 4,082 | 692 | 25.5 s
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+  r4 | C3 | 7,166 | 3,992 | 652 | 23.8 s
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+  r5 | C4 | 10,474 | 4,693 | 568 | 21.4 s
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact · c5 @Compact
+[146 #07DF5586 @BodyText] C4 vs 对照：
+ └ &a "对照："
+[147 table 4×4 cols=99pt/99pt/99pt/99pt style=Table w=auto look=firstRow cellr:&12pt c1{&a2} c2{&a3} c3{&a3} c4{&a3}]
+  r1 | 对照 | request 字符差 | completion tokens 差 | 每轮耗时差
+   └ r1 &a5 · c1 @Compact · c2 @Compact &a "字符差" · c3 @Compact &a "差" · c4 @Compact
+  r2 | C1 | +2,360（Holm 0.0012） | −112（Holm 0.0012） | −4.0 s（Holm 0.0082）
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact &a "s（Holm" · &a "0.0082）"
+  r3 | C2 | +2,406（Holm 0.0012） | −114（Holm 0.0014） | −3.9 s（Holm 0.0024）
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact &a "s（Holm" · &a "0.0024）"
+  r4 | C3 | +2,393（Holm 0.0012） | −101（Holm 0.0012） | −3.4 s（Holm 0.0082）
+   └ c1 @Compact · c2 @Compact · c3 @Compact · c4 @Compact &a "s（Holm" · &a "0.0082）"
+[148 #5C7BE3DE @BodyText &a] 解读： C4 显著更快、输出更短；但输入显著更长。C4 的优势是“输出效率和交互时延”，不是“输入 token 更省”。对真实使用，用户感知更强的是等待时间和输出冗余；C4 在这两项上最好。
+ └ +b "解读："
+[149 !bookmarkEnd id=29]
+[150 !bookmarkStart Xe26a70b11e7b5d7a321860de5501002e43208d8 id=30]
+[151 #21919B7A @Heading3] 4.3 硬规则：C4 与 C1 的差异不显著
+ └ &a "硬规则：C4" · &a "与" · &a "的差异不显著"
+[152 table 5×3 cols=132pt/132pt/132pt style=Table w=auto look=firstRow cellr:&12pt c1{&a2} c2{&a3} c3{&a3}]
+  r1 | 条件 | 确定性通过 | 通过率
+   └ r1 &a5 · c1 @Compact · c2 @Compact · c3 @Compact
+  r2 | C1 | 701/726 | 96.56%
+   └ c1 @Compact · c2 @Compact · c3 @Compact
+  r3 | C2 | 643/726 | 88.57%
+   └ c1 @Compact · c2 @Compact · c3 @Compact
+  r4 | C3 | 667/726 | 91.87%
+   └ c1 @Compact · c2 @Compact · c3 @Compact
+  r5 | C4 | 677/726 | 93.25%
+   └ c1 @Compact · c2 @Compact · c3 @Compact
+[153 #23A78A46 @BodyText &a] C4 vs C1：−3.17 个百分点，95% CI [−7.24, +0.89]，Holm p=0.5715，不显著。 C4 vs C2：+5.05 个百分点，Holm p=0.5715，不显著。 C4 vs C3：+0.86 个百分点，Holm p=1.0，不显著。
+ └ +b "不显著" (1st)
+[154 #29B5011C @BodyText &a] 解读： C1 的硬规则点估计最高，但 C4 与 C1 的差异未达显著；不能据此判定 C4 硬规则更差，也不能证明两者等效。C1 的优势来自“每轮重复规则和关键词”，代价是维护成本；C4 用更可维护的规范换取了不显著的硬规则差异，同时获得 judge 和效率优势。
+ └ +b "解读："
+[155 !bookmarkEnd id=30]
+[156 !bookmarkStart X0dacf85c567183b064888e1db2fd11ff79d24e1 id=31]
+[157 #03AD5276 @Heading3] 4.4 多轮稳定性：C4 需要补强
+ └ &a "多轮稳定性：C4" · &a "需要补强"
+[158 table 5×2 cols=198pt/198pt style=Table w=auto look=firstRow cellr:&12pt c1{&a2} c2{&a3}]
+  r1 | 条件 | 多轮稳定性点估计
+   └ r1 &a5 · c1 @Compact · c2 @Compact
+  r2 | C1 | -0.082
+   └ c1 @Compact · c2 @Compact
+  r3 | C2 | -0.169
+   └ c1 @Compact · c2 @Compact
+  r4 | C3 | -0.023
+   └ c1 @Compact · c2 @Compact
+  r5 | C4 | -0.160
+   └ c1 @Compact · c2 @Compact
+[159 #0F923350 @BodyText] C4 的稳定性点估计低于 C1/C3；这是下一步需要优化的方向。结构化规范可以降低“规则遗漏”，但当前检查只覆盖关键词/禁用词/格式，稳定性指标受语料和检查方式限制。报告不掩盖这一点。
+ └ &a "的稳定性点估计低于" · &a "C1/C3…这一点。"
+[160 !bookmarkEnd id=31]
+[161 !bookmarkStart X5ab30d251d32366b6eed6938a19b0d5befbb46f id=32]
+[162 #21B0DCD8 @Heading3] 4.5 AI 代理评分：探索性，不作为 C4 推荐的主要依据
+ └ &a "代理评分：探索性，不作为" · &a "推荐的主要依据"
+[163 #6A430F5E @FirstParagraph &a] 第一轮（初评/复评）五维共同总分：
+[164 table 5×2 cols=198pt/198pt style=Table w=auto look=firstRow cellr:&12pt c1{&a2} c2{&a3}]
+  r1 | 条件 | 共同总分
+   └ r1 &a5 · c1 @Compact · c2 @Compact
+  r2 | C1 | 2.461
+   └ c1 @Compact · c2 @Compact
+  r3 | C2 | 2.362
+   └ c1 @Compact · c2 @Compact
+  r4 | C3 | 2.492
+   └ c1 @Compact · c2 @Compact
+  r5 | C4 | 2.413
+   └ c1 @Compact · c2 @Compact
+[165 #4E6FEADA @BodyText] C4 vs C1/C2/C3 经 Holm 校正后均不显著；代理一致性 overall κ=0.827，但任务完成度 κ=0.148、约束忠实度 κ=0.536，两个关键维度低于 0.60，不能当作稳定测量。
+ └ &a ×6 scattered
+[166 #0C3F0752 @BodyText] 把“真人读者会偏好 C4”作为假设告知两名 AI observer 后重评：C4 共同总分 2.413，C1 2.461、C2 2.351、C3 2.486；偏好预测 C4 高于 C2、低于 C1/C3，全部不显著；observer_1 非盲、observer_2 基本盲评，均为 AI proxy。
+ └ &a ×11 scattered
+[167 #7B521D6E @BodyText &a] 解读： 这些代理结果不能证明 C4 全面更好，也不能证明 C4 更差；由于关键维度一致性不足、没有人工盲评，它们不足以否决 C4 在 judge 和效率上的优势，但也不能替代真人结论。
+ └ +b "解读："
+[168 !bookmarkEnd id=32]
+[169 !bookmarkStart X876aa88655421ec02cb43bc274dc38bb84097bc id=33]
+[170 #5F9DFEF2 @Heading3] 4.6 C4 综合优势卡
+ └ &a "综合优势卡"
+[171 table 8×3 cols=132pt/132pt/132pt style=Table w=auto look=firstRow cellr:cs=~minorBidi;eastAsia=~minorEastAsia;hAnsi=~minorHAnsi;&a;lang=en/zh/ar;latin=~minorHAnsi;size=12pt c1{&a2} c2{&a2} c3{&a2}]
+  r1 | 维度 | C4 表现 | 结论
+   └ r1 &a5 · c1 @Compact · c2 @Compact &a "表现" · c3 @Compact
+  r2 | judge 辅助通过率 | 63.64%，最高；对 C2 显著 | C4 优势
+   └ c1 @Compact &a "辅助通过率" · c2 @Compact · c3 @Compact &a "优势"
+  r3 | 每轮耗时 | 21.4 s，最低；对三种对照均显著 | C4 优势
+   └ c1 @Compact · c2 @Compact &a "s，最低；…照均显著" · c3 @Compact &a "优势"
+  r4 | completion tokens | 568，最低；对三种对照均显著 | C4 优势
+   └ c1 @Compact · c2 @Compact · c3 @Compact &a "优势"
+  r5 | 确定性硬规则 | 93.25%，低于 C1 但差异不显著 | 不显著劣化
+   └ c1 @Compact · c2 @Compact · c3 @Compact
+  r6 | 输入字符 | 10,474，最高 | 代价
+   └ c1 @Compact · c2 @Compact · c3 @Compact
+  r7 | 多轮稳定性 | -0.160，低于 C1/C3 | 待补强
+   └ c1 @Compact · c2 @Compact &a "-0.160，低于" · c3 @Compact
+  r8 | 人工偏好 | 未检验；AI 代理不显著 | 未验证
+   └ c1 @Compact · c2 @Compact · c3 @Compact
+[172 #2CFD9CAE @BodyText &a] 综合判断： 如果评价标准是“真实使用中的响应速度、输出简洁度、语义约束满足和规范可维护性”，C4 是更优选择；如果评价标准是“关键词级硬规则的绝对最高通过率”，C1 更保守。C4 的优势是综合的，不是每一格都第一。
+ └ +b "综合判断："
+[173 #67D32D36] (obj1)
+ └ obj1
+[174 !bookmarkEnd id=33]
+[175 !bookmarkEnd id=34]
+[176 !bookmarkStart Xaa44bd6669a15096938f97fdd7a8fd52b7368e5 id=40]
+[177 #485B722A @Heading2] 5. 讨论
+ └ &a "讨论"
+[178 !bookmarkStart X0b5dfbcdd1c3cb6709a4d399620bc3ef057c863 id=35]
+[179 #6CFAED20 @Heading3] 5.1 为什么 C4 值得作为默认方案
+ └ &a "为什么" · &a "值得作为默认方案"
+[180 #41187D54 @FirstParagraph &a] 真实的多轮编辑不是一次性问答。用户会反复修改、追加要求、调整边界。C1 每轮重复规则，短期简单，长期维护成本高；C4 把规范集中维护，改一处即可影响后续轮次，变更记录也可追溯。加上 C4 在 judge 辅助通过率、时延和输出长度上的优势，它在“长期、可维护、要交互”的场景里更合适。
+[181 !bookmarkEnd id=35]
+[182 !bookmarkStart Xbc9d50775a60d63a5c9cf416be182dcc4415422 id=36]
+[183 #58719884 @Heading3] 5.2 C1 仍然有价值
+ └ &a "仍然有价值"
+[184 #2E63DECE @FirstParagraph] C1 的硬规则点估计最高（96.56%），因为每轮重复规则和事实，关键词被反复推到模型面前。对规则少、关键词明确、只追求逐字合规的任务，C1 更稳、更直接。C4 不应该被写成“所有场景都优于 C1”；更准确的是“C4 是长期规范场景的默认方案，C1 是关键词级硬规则的保守基线”。
+ └ &a ×6 scattered
+[185 !bookmarkEnd id=36]
+[186 !bookmarkStart Xd5f5d73a7af936dc075288001d9a5bad15c915e id=37]
+[187 #47CA36B2 @Heading3] 5.3 C2/C3 的定位
+ └ &a "的定位"
+@range [188–190] @Compact list=1010.L0
+[188 #4713E746] C2 长对话上下文最重，耗时和 token 最高，硬规则和 judge 都不占优；长上下文不自动带来更好的约束遵守。
+ └ &a "长对话上下文最重，耗时和" · &a "最高，硬规则和" · &a "都不占优；…束遵守。"
+[189 #10479FDA] C3 自然语言说明文档处于中间位置，结构弱于 C4，效率也不如 C4。
+ └ &a "自然语言说…结构弱于" · &a "C4，效率也不如"
+[190 #184ADBD6] C4 在“结构可维护性 + 语义约束 + 效率”三项上更平衡。
+ └ &a "在“结构可维护性" · &a "语义约束" · &a "效率”三项上更平衡。"
+[191 !bookmarkEnd id=37]
+[192 !bookmarkStart Xdb6d4c755d25f952d8177e968007b086cfa324c id=38]
+[193 #0C1937D2 @Heading3] 5.4 关于“C1 每次重新发很麻烦”
+ └ &a "关于“C1" · &a "每次重新发很麻烦”"
+[194 #01946658 @FirstParagraph &a] 这句话在维护层面成立：C1 每轮重复投递长期规则，规则更新和版本管理分散。C4 把规范、当前任务、变更记录分开，维护成本更低。
+[195 #08495A42 @BodyText &a] 但不能说 C1 的上下文更短/更便宜：实测 C4 每轮输入比 C1 多约 2,360 字符。更准确的表述是：
+[196 #76F6F546 @BlockText] C1 的重复投递增加人工维护和版本对齐成本；C4 用更长的结构化规范换取更短的输出、更低的时延和更可维护的规则管理。它是“用输入换输出效率和可维护性”的方案。
+ └ &a "的重复投递…本；C4" · &a "用更长的结…的方案。"
+[197 !bookmarkEnd id=38]
+[198 !bookmarkStart X9ebf1da4b0ed3f65f60d81fbb0a5e174bb92cc0 id=39]
+[199 #6908C80C @Heading3] 5.5 有效性威胁与限制
+ └ &a "有效性威胁与限制"
+@range [200–203] @Compact list=1011.L0 &a
+[200 #4664F708] 没有人工盲评。 两名 AI observer 不是人工；observer_1 非盲，observer_2 基本盲评；不能计算人工 κ，不能证明真人偏好。
+ └ +b "没有人工盲评。"
+[201 #0EC05AB4] 假设揭示后的重评不是独立证据。 第二轮已知条件和 C4 假设，存在需求特征/锚定风险；只能作探索性分析。
+ └ +b "假设揭示后…立证据。"
+[202 #299B0E10] 单一被测模型。 只测 GLM-4.5-Air，不能外推到其他模型；本地部署因硬件限制未实现。
+ └ +b "单一被测模型。"
+[203 #22BE1EB0] 语料是匿名合成任务。 关键词检查只覆盖表层规则，外部效度有限。
+ └ +b "语料是匿名合成任务。"
+[204 #0B486C40 @Compact list=1011.L0] judge 不是人工。 确定性/judge 冲突 39.26%，冲突需人工复核；judge 通过率是辅助指标。
+ └ +b "judge " (1st) · +b;&a "不是人工。" · &a ×4 scattered
+[205 #521932CC @Compact list=1011.L0 &a] 代理评分关键维度一致性不足。 任务完成度 κ=0.148、约束忠实度 κ=0.536，不能当作稳定测量。
+ └ +b "代理评分关…性不足。"
+[206 #746A8504 @Compact list=1011.L0 +b;&a] 多轮稳定性是 C4 的弱项。 本报告不掩盖；后续应优化规范表达和轮次衔接。
+ └ -b " 本报告不…次衔接。"
+[207 #3399BFB8 @Compact list=1011.L0] provider 限流。 硅基流动 429/TPM 限流导致多次重试；最终矩阵完整，但成本/时延较高。
+ └ +b "provider " · +b;&a "限流。" · &a "硅基流动" · &a "限流导致多…延较高。"
+[208 #571AE9AC] (obj1)
+ └ obj1
+[209 !bookmarkEnd id=39]
+[210 !bookmarkEnd id=40]
+[211 !bookmarkStart X4185e26450b834ed06efc02b50ea8d84df9332a id=44]
+[212 #013F83E2 @Heading2] 6. 结论与建议
+ └ &a "结论与建议"
+[213 !bookmarkStart Xd2a283907c2137648f1c85ab6bd88fd2045008a id=41]
+[214 #549B4C50 @Heading3] 6.1 结论
+ └ &a "结论"
+@range [215–219] @Compact list=1012.L0
+[215 #5164BC6E] C4 是长期规范场景的推荐方案。 它在 judge 辅助通过率（63.64%，最高）、每轮耗时（21.4 s，最低）和 completion tokens（568，最低）上占优；对 C2 的 judge 优势经 Holm 校正后显著。
+ └ +b "C4 " · +b;&a "是长期规范…荐方案。" · &a ×7 scattered
+[216 #591172C0] C4 的硬规则不显著劣于 C1。 C4 93.25% vs C1 96.56%，差异 −3.17pp，Holm p=0.5715；不能证明等效，但没有发现显著劣化。
+ └ +b "C4 " (1st) · +b;&a "的硬规则不显著劣于" · +b " C1。" · &a "96.56%，差异" · &a "−3.17pp，Holm" · &a "p=0.5…著劣化。"
+[217 #24500EAA] C4 的代价是输入更长。 每轮输入比 C1 多约 2,360 字符；它不是“省 token”的方案，而是“用输入换输出效率、时延和可维护性”的方案。
+ └ +b "C4 " · +b;&a "的代价是输入更长。" · &a ×4 scattered
+[218 #125D9B0A] C4 的稳定性需要补强。 多轮稳定性点估计低于 C1/C3，是后续优化方向。
+ └ +b "C4 " · +b;&a "的稳定性需要补强。" · &a "多轮稳定性点估计低于" · &a "C1/C3…化方向。"
+[219 #0A5871F6] 真人偏好未检验。 AI 代理评分和假设揭示重评都没有显示显著 C4 偏好；不能声称“真人更喜欢 C4”。
+ └ +b;&a "真人偏好未检验。" · &a "代理评分和…显示显著" · &a "偏好；不能…人更喜欢"
+[220 !bookmarkEnd id=41]
+[221 !bookmarkStart Xd0a0082a17b081ca9dfde8c8614207a0bcbec78 id=42]
+[222 #75A3D506 @Heading3] 6.2 实践建议
+ └ &a "实践建议"
+@range [223–226] @Compact list=1013.L0 &a
+[223 #1E76535C] 规则多、轮次多、需要长期维护和审计：优先 C4；把规范、任务、边界、检查项、变更记录分开保存。
+ └ +b "规则多、轮…护和审计"
+[224 #48AC7940] 规则少、关键词明确、追求最高逐字合规：C1 仍然是可靠基线。
+ └ +b "规则少、关…逐字合规"
+[225 #38A71388] 长对话/多轮上下文：不要默认 C2 更好；它成本最高，收益不稳定。
+ └ +b "长对话/多轮上下文"
+[226 #4D8EEB42] 任何自动检查冲突：保留双方结果，进入人工复核；judge 不能替代人工。
+ └ +b "任何自动检查冲突"
+[227 !bookmarkEnd id=42]
+[228 !bookmarkStart X16b61d59f0a3bbb0209fec9f4d46e8ee92aa8ff id=43]
+[229 #54F078A0 @Heading3] 6.3 未来工作
+ └ &a "未来工作"
+[230 #390902A8 @Compact list=1014.L0] 完成两名独立人工评分者的盲评，预注册加权 κ≥0.60。
+ └ &a "完成两名独…注册加权"
+@range [231–235] @Compact list=1014.L0 &a
+[231 #14396A98] 用真实长文档和可核查事实重做题库，加入语义检查，而不只关键词。
+[232 #0E01670A] 加入第二个被测模型，检验 C4 优势是否跨模型稳定。
+[233 #7C1E877E] 优化 C4 的输入长度：增量规范、历史压缩、只发送变化部分。
+[234 #5D80EDC0] 改善多轮稳定性：在规范中加入“上一轮已满足约束”的状态记录。
+[235 #6A3AE3F2] 在更大内存或更小本地模型上探索本地部署，降低 API 依赖。
+[236 #0E372CBE] (obj1)
+ └ obj1
+[237 !bookmarkEnd id=43]
+[238 !bookmarkEnd id=44]
+[239 !bookmarkStart X8986be2e194ebb5df48dc1a1283e79cd6de4c3c id=45]
+[240 #17740888 @Heading2] 7. 答辩口径（建议）
+ └ &a "答辩口径（建议）"
+[241 #517E9B6C @FirstParagraph &a] 问：C4 硬规则低于 C1，怎么能说 C4 更好？(br)答：C4 与 C1 的硬规则差异是 −3.17 个百分点，Holm p=0.5715，未达显著；C1 的优势来自每轮重复规则和关键词，代价是维护成本。C4 用更可维护的规范换取了 judge 辅助通过率、时延和输出长度的优势。我们的结论是“综合更优”，不是“每一格都第一”。
+ └ +b "问：C4 … 更好？"
+@range [242–244] @BodyText &a
+[242 #65E1C0A8] 问：C4 输入更长，为什么还算高效？(br)答：C4 的输入更长，但输出更短、时延更低：比 C1 快约 4.0 秒/轮、completion tokens 少约 112。它不是省输入 token 的方案，而是“用输入换输出效率和可维护性”的方案；是否更省总成本取决于计价权重。
+ └ +b "问：C4 …算高效？"
+[243 #6E9F5A18] 问：有没有真人证明 C4 更好？(br)答：没有完成人工盲评；AI 代理评分是探索性证据，不能证明真人偏好。我们明确把“真人偏好 C4”列为未检验假设，不用它作为结论。
+ └ +b "问：有没有… 更好？"
+[244 #27B61AAA] 问：为什么 judge 通过率高，但确定性检查不高？(br)答：两者测的不是同一件事。确定性检查看关键词/格式；judge 看整体语义和约束满足。39.26% 的轮次存在冲突，我们保留双方结果，不把 judge 当裁判。C4 的优势主要在 judge 辅助和效率，不在逐字关键词。
+ └ +b "问：为什么…查不高？"
+[245 #2F163288] (obj1)
+ └ obj1
+[246 !bookmarkEnd id=45]
+[247 !bookmarkStart 附录-a任务清单 id=46]
+[248 #1DAB0256 @Heading2 &a] 附录 A：任务清单
+[249 table 3×2 cols=198pt/198pt style=Table w=auto look=firstRow cellr:cs=~minorBidi;eastAsia=~minorEastAsia;hAnsi=~minorHAnsi;&a;lang=en/zh/ar;latin=~minorHAnsi;size=12pt c1{&a2} c2{&a2}]
+  r1 | 类别 | 任务
+   └ r1 &a5 · c1 @Compact · c2 @Compact
+  r2 | 基础 | B01 校园公告标题优化；B02 实验摘要压缩；B03 科普段落结构调整；B04 活动通知语气统一；B05 说明文术语规范；B06 研究摘要信息重排；B07 产品说明层次改写；B08 倡议书事实核对；B09 会议纪要精简；B10 课程简介多版本编辑
+   └ c1 @Compact · c2 @Compact &a ×10 scattered
+  r3 | 压力 | S01 多源通知冲突处理；S02 实验记录边界改写；S03 说明文多轮规则切换；S04 项目报告结构压力编辑；S05 科普稿事实与语气双重压力；S06 研究计划连续约束重写；S07 活动方案多条件压缩；S08 公告稿术语与格式压力；S09 观察记录高密度修订；S10 综合说明极限约束编辑
+   └ c1 @Compact · c2 @Compact &a ×10 scattered
+[250 #35837E26 @BodyText &a] 难度：simple=2、general=9、difficult=9；轮次：3 轮 10 个、9 轮 10 个；重复：3/5/7。
+[251 !bookmarkEnd id=46]
+[252 !bookmarkStart 附录-b配置摘要 id=47]
+[253 #4C9A3020 @Heading2 &a] 附录 B：配置摘要
+[254 #6C26FF3C @SourceCode &11pt2] {(br)  "schema_version": "2.0",(br)  "conditions": ["C1", "C2", "C3", "C4"],(br)  "models": [(br)    {(br)      "id": "model_a",(br)      "name": "zai-org/GLM-4.5-Air",(br)      "platform": "siliconflow",(br)      "temperature": 0.7,(br)      "max_output_tokens": 8192,(br)      "seeds": [101, 102, 103, 104, 105, 106, 107](br)    }(br)  ],(br)  "judge_model": {(br)    "id": "judge",(br)    "name": "deepseek-flash",(br)    "platform": "deepseek",(br)    "temperature": 0.0,(br)    "max_output_tokens": 8192,(br)    "seeds": [301](br)  },(br)  "rounds": {"basic": 3, "stress": 9},(br)  "repetitions": {"simple": 3, "general": 5, "difficult": 7}(br)}
+ └ color=#06287e;cstyle=FunctionTok ×49 scattered · cstyle=NormalTok ×57 scattered · color=#902000;cstyle=DataTypeTok ×23 scattered · color=#4070a0;cstyle=StringTok ×11 scattered · color=#007020;cstyle=OtherTok ×17 scattered · color=#40a070;cstyle=FloatTok "0.7" · color=#40a070;cstyle=DecValTok ×15 scattered · color=#40a070;cstyle=FloatTok "0.0"
+[255 #0BC7F0CE @FirstParagraph] 配置 SHA-256：8d728e0b18f02d20b6ae0e06089bcbcac781f7418ea9d361c1b4e2f58fc18f52。
+ └ &a "配置" · &a "SHA-256：" · &11pt "8d728…8f52"
+[256 !bookmarkEnd id=47]
+[257 !bookmarkStart 附录-c产物与复现 id=48]
+[258 #460555AC @Heading2 &a] 附录 C：产物与复现
+[259 table 8×2 cols=198pt/198pt style=Table w=auto look=firstRow cellr:cs=~minorBidi;eastAsia=~minorEastAsia;hAnsi=~minorHAnsi;&a;lang=en/zh/ar;latin=~minorHAnsi;size=12pt c1{&a2} c2{&a2}]
+  r1 | 产物 | 路径
+   └ r1 &a5 · c1 @Compact · c2 @Compact
+  r2 | 正式运行目录 | results/formal/runs/
+   └ c1 @Compact · c2 @Compact
+  r3 | 自动检查摘要 | results/formal/checks_summary_v2.md
+   └ c1 @Compact · c2 @Compact
+  r4 | 最终复现报告 | results/formal/repro_v2_final_after_checks.json
+   └ c1 @Compact · c2 @Compact
+  r5 | 代理评分分析 | results/formal/analysis-gpt-proxy/
+   └ c1 @Compact · c2 @Compact
+  r6 | 假设揭示重评 | results/formal/hypothesis_rerating_analysis.md
+   └ c1 @Compact · c2 @Compact
+  r7 | C4 定位说明 | results/formal/c4_positioning.md
+   └ c1 @Compact &a "定位说明" · c2 @Compact
+  r8 | 实验协议 | docs/实验协议.md
+   └ c1 @Compact · c2 @Compact
+[260 #42EF826C @SourceCode &11pt2] PYTHONPATH=src python3 scripts/verify_reproducibility.py \\(br)  --config configs/experiment.json \\(br)  --task-index data/tasks/index.json \\(br)  --manifest results/formal/runs/manifest.json \\(br)  --run-root results/formal/runs \\(br)  --require-complete-matrix
+ └ color=#19177c;cstyle=VariableTok "PYTHONPATH" · color=#666666;cstyle=OperatorTok "=" · cstyle=NormalTok ×11 scattered · cstyle=ExtensionTok "python3" · color=#902000;cstyle=DataTypeTok ×5 scattered · color=#7d9029;cstyle=AttributeTok ×5 scattered
+[261 #2C1A5E56] (obj1)
+ └ obj1
+[262 !bookmarkEnd id=48]
+[263 !bookmarkStart 结语 id=49]
+[264 #3BCF9B80 @Heading2 &a] 结语
+[265 #2E56158A @FirstParagraph] C4 的价值不在于“每个指标都第一”，而在于它把长期约束从“每轮重复解释”变成了“可维护、可检查、可审计的规范”，并在这套实验中换来了更高的 judge 辅助通过率、更低的时延和更短的输出。它也有明确代价：输入更长、硬规则不显著高于 C1、稳定性仍需补强、真人偏好尚未验证。
+ └ &a "的价值不在…了更高的" · &a "辅助通过率…显著高于" · &a "C1、稳定…未验证。"
+[266 #3D6FBF2E @BodyText &a] 对真实应用，这种“质量—效率—可维护性”的综合优势，比一个漂亮的单一分数更有意义。C4 值得作为长期规范场景的默认方案；C1 仍是关键词级硬规则的保守基线；两者不是替代关系，而是不同场景的选择。
+[267 !bookmarkEnd id=49]
+[268 !bookmarkEnd id=50]
+@sec [0-269] 
+@skip present but not rendered (named for totality; check --raw if layout puzzles): docPartGallery, docPartObj, docPartUnique, fldChar@dirty, fldChar@fldCharType, footnotePr, latentStyles, lvl@ilvl, lvlOverride@ilvl, numFmt, numRestart, rsid, style@customStyle, wordWrap=off

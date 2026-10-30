@@ -1,0 +1,14 @@
+{
+  "seed": 4601,
+  "disagreement": null,
+  "rating_origin": "SYNTHETIC_FIXTURE_NOT_HUMAN",
+  "rows": 1824,
+  "synthetic_kappa_artifact_not_evidence": 0.841,
+  "final_phase_common_score_by_condition": {
+    "C1": 2.518,
+    "C2": 2.521,
+    "C3": 2.538,
+    "C4": 2.503
+  },
+  "note": "Synthetic fixture: scores were sampled from the condition-blind pooled marginal, so differences between conditions here are sampling noise and carry no evidential weight."
+}

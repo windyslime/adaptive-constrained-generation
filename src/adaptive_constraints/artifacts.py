@@ -3,9 +3,12 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
+
+_MANIFEST_LOCK = threading.RLock()
 
 
 def utc_now() -> datetime:
@@ -32,36 +35,47 @@ def write_json(path: Path, payload: Any) -> None:
 
 
 def append_manifest(output_dir: Path, run_dir: Path, record: dict[str, Any]) -> None:
-    append_jsonl(output_dir / "manifest.json", record)
-    append_jsonl(run_dir / "manifest.json", record)
-    index_path = output_dir / "manifest.sqlite3"
-    with sqlite3.connect(index_path) as connection:
-        connection.execute(
-            "CREATE TABLE IF NOT EXISTS manifest_records "
-            "(id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT NOT NULL, status TEXT NOT NULL, "
-            "created_at TEXT NOT NULL, record_json TEXT NOT NULL)"
-        )
-        connection.execute(
-            "INSERT INTO manifest_records (run_id, status, created_at, record_json) VALUES (?, ?, ?, ?)",
-            (
-                str(record.get("run_id", "")),
-                str(record.get("status", "")),
-                str(record.get("created_at", "")),
-                json.dumps(record, ensure_ascii=False, sort_keys=True, default=str),
-            ),
-        )
+    # Serialize append-only manifest writes.  Per-run artifacts are unique, but
+    # the global JSONL and SQLite index are shared by parallel workers.
+    with _MANIFEST_LOCK:
+        append_jsonl(output_dir / "manifest.json", record)
+        append_jsonl(run_dir / "manifest.json", record)
+        index_path = output_dir / "manifest.sqlite3"
+        with sqlite3.connect(index_path, timeout=30.0) as connection:
+            connection.execute(
+                "CREATE TABLE IF NOT EXISTS manifest_records "
+                "(id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT NOT NULL, status TEXT NOT NULL, "
+                "created_at TEXT NOT NULL, record_json TEXT NOT NULL)"
+            )
+            connection.execute(
+                "INSERT INTO manifest_records (run_id, status, created_at, record_json) VALUES (?, ?, ?, ?)",
+                (
+                    str(record.get("run_id", "")),
+                    str(record.get("status", "")),
+                    str(record.get("created_at", "")),
+                    json.dumps(record, ensure_ascii=False, sort_keys=True, default=str),
+                ),
+            )
 
 
 def read_manifest(path: Path) -> list[dict[str, Any]]:
-    if not path.exists():
-        return []
-    records: list[dict[str, Any]] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            value = json.loads(line)
+    with _MANIFEST_LOCK:
+        if not path.exists():
+            return []
+        records: list[dict[str, Any]] = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                value = json.loads(line)
+            except json.JSONDecodeError:
+                # A worker may have been killed mid-append.  Skip the damaged
+                # tail line; the verifier will still report any corrupt run
+                # artifact, but resume must not crash on the global index.
+                continue
             if isinstance(value, dict):
                 records.append(value)
-    return records
+        return records
 
 
 def latest_run_records(output_dir: Path) -> dict[str, list[dict[str, Any]]]:

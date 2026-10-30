@@ -50,3 +50,27 @@ def test_invalid_round_count_is_rejected(tmp_path: Path) -> None:
 
     with pytest.raises(ConfigurationError, match="exactly 3 rounds"):
         validate_task(broken)
+
+
+def test_template_placeholder_is_rejected(tmp_path: Path) -> None:
+    source = CORPUS / "basic" / "B01.json"
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    payload["must_include"] = ["必须保留1：保持信息准确且表述可核对。"]
+    broken = tmp_path / "placeholder.json"
+    broken.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    with pytest.raises(ConfigurationError, match="template placeholder"):
+        validate_task(broken)
+
+
+def test_term_check_without_value_is_rejected(tmp_path: Path) -> None:
+    source = CORPUS / "basic" / "B01.json"
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    for check in payload["checks"]:
+        if check["kind"] == "contains":
+            check["value"] = None
+    broken = tmp_path / "missing-check-value.json"
+    broken.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    with pytest.raises(ConfigurationError, match="requires an explicit value"):
+        validate_task(broken)

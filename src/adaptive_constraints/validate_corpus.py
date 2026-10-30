@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +47,30 @@ def _validate_schema(payload: dict[str, Any], path: Path, schema_path: Path) -> 
         raise ConfigurationError(f"{path}: {details}")
 
 
+_META_PLACEHOLDER = re.compile(r"^(?:长期规则|可编辑边界|必须保留|禁止事项)\s*\d+\s*[：:]")
+
+
+def _validate_check_values(task: TaskSpec, path: Path) -> None:
+    """Reject template placeholders and checks without a literal value."""
+
+    fields = {
+        "long_term_rules": task.long_term_rules,
+        "editable_bounds": task.editable_bounds,
+        "must_include": task.must_include,
+        "forbidden": task.forbidden,
+    }
+    for name, values in fields.items():
+        for value in values:
+            if _META_PLACEHOLDER.match(str(value).strip()):
+                raise ConfigurationError(f"{path}: {name} contains a template placeholder: {value!r}")
+    for rule in task.checks:
+        value = rule.value
+        if isinstance(value, str) and _META_PLACEHOLDER.match(value.strip()):
+            raise ConfigurationError(f"{path}: check {rule.id} contains a template placeholder")
+        if rule.kind in {"contains", "forbidden", "field"} and value is None:
+            raise ConfigurationError(f"{path}: check {rule.id} requires an explicit value")
+
+
 def _validate_task_file(path: Path, schema_path: Path) -> TaskSpec:
     payload = _read_json(path)
     _validate_schema(payload, path, schema_path)
@@ -53,6 +78,7 @@ def _validate_task_file(path: Path, schema_path: Path) -> TaskSpec:
         task = TaskSpec.model_validate(payload)
     except ValidationError as exc:
         raise ConfigurationError(f"{path}: {exc}") from exc
+    _validate_check_values(task, path)
     scored = score_task_difficulty(payload)
     if task.difficulty.model_dump() != {
         "material_length": scored.material_length,

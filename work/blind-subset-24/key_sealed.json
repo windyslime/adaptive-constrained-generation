@@ -1,0 +1,266 @@
+{
+  "status": "SEALED — open only after both raters have submitted all final ratings",
+  "seed": 4601,
+  "rows": [
+    {
+      "public_id": "CAL-01",
+      "role": "calibration_excluded",
+      "source_sample_id": "O2-0069",
+      "task_id": "B10",
+      "category": "basic",
+      "condition": "C2",
+      "repetition": 3,
+      "run_id": "B10-C2-model_a-r3-20261025T133652917825Z"
+    },
+    {
+      "public_id": "CAL-02",
+      "role": "calibration_excluded",
+      "source_sample_id": "O2-0220",
+      "task_id": "S09",
+      "category": "stress",
+      "condition": "C3",
+      "repetition": 3,
+      "run_id": "S09-C3-model_a-r3-20261025T204608558217Z"
+    },
+    {
+      "public_id": "P-01",
+      "role": "analyzed",
+      "source_sample_id": "O2-0378",
+      "task_id": "S04",
+      "category": "stress",
+      "condition": "C2",
+      "repetition": 7,
+      "run_id": "S04-C2-model_a-r7-20261025T161005329561Z"
+    },
+    {
+      "public_id": "P-02",
+      "role": "analyzed",
+      "source_sample_id": "O2-0216",
+      "task_id": "B06",
+      "category": "basic",
+      "condition": "C4",
+      "repetition": 2,
+      "run_id": "B06-C4-model_a-r2-20261025T125523124750Z"
+    },
+    {
+      "public_id": "P-03",
+      "role": "analyzed",
+      "source_sample_id": "O2-0380",
+      "task_id": "B05",
+      "category": "basic",
+      "condition": "C3",
+      "repetition": 2,
+      "run_id": "B05-C3-model_a-r2-20261025T125348832235Z"
+    },
+    {
+      "public_id": "P-04",
+      "role": "analyzed",
+      "source_sample_id": "O2-0093",
+      "task_id": "B07",
+      "category": "basic",
+      "condition": "C3",
+      "repetition": 5,
+      "run_id": "B07-C3-model_a-r5-20261025T125554106346Z"
+    },
+    {
+      "public_id": "P-05",
+      "role": "analyzed",
+      "source_sample_id": "O2-0062",
+      "task_id": "S01",
+      "category": "stress",
+      "condition": "C1",
+      "repetition": 1,
+      "run_id": "S01-C1-model_a-r1-20261025T134244760674Z"
+    },
+    {
+      "public_id": "P-06",
+      "role": "analyzed",
+      "source_sample_id": "O2-0104",
+      "task_id": "B08",
+      "category": "basic",
+      "condition": "C2",
+      "repetition": 4,
+      "run_id": "B08-C2-model_a-r4-20261025T125607687230Z"
+    },
+    {
+      "public_id": "P-07",
+      "role": "analyzed",
+      "source_sample_id": "O2-0328",
+      "task_id": "B04",
+      "category": "basic",
+      "condition": "C3",
+      "repetition": 4,
+      "run_id": "B04-C3-model_a-r4-20261025T125318406109Z"
+    },
+    {
+      "public_id": "P-08",
+      "role": "analyzed",
+      "source_sample_id": "O2-0297",
+      "task_id": "B07",
+      "category": "basic",
+      "condition": "C1",
+      "repetition": 4,
+      "run_id": "B07-C1-model_a-r4-20261025T125532567485Z"
+    },
+    {
+      "public_id": "P-09",
+      "role": "analyzed",
+      "source_sample_id": "O2-0295",
+      "task_id": "S05",
+      "category": "stress",
+      "condition": "C4",
+      "repetition": 4,
+      "run_id": "S05-C4-model_a-r4-20261025T173208179161Z"
+    },
+    {
+      "public_id": "P-10",
+      "role": "analyzed",
+      "source_sample_id": "O2-0308",
+      "task_id": "S10",
+      "category": "stress",
+      "condition": "C1",
+      "repetition": 7,
+      "run_id": "S10-C1-model_a-r7-20261025T210933332013Z"
+    },
+    {
+      "public_id": "P-11",
+      "role": "analyzed",
+      "source_sample_id": "O2-0324",
+      "task_id": "S10",
+      "category": "stress",
+      "condition": "C3",
+      "repetition": 3,
+      "run_id": "S10-C3-model_a-r3-20261025T212322988196Z"
+    },
+    {
+      "public_id": "P-12",
+      "role": "analyzed",
+      "source_sample_id": "O2-0312",
+      "task_id": "S04",
+      "category": "stress",
+      "condition": "C3",
+      "repetition": 7,
+      "run_id": "S04-C3-model_a-r7-20261025T162132210007Z"
+    },
+    {
+      "public_id": "P-13",
+      "role": "analyzed",
+      "source_sample_id": "O2-0451",
+      "task_id": "B06",
+      "category": "basic",
+      "condition": "C2",
+      "repetition": 4,
+      "run_id": "B06-C2-model_a-r4-20261025T125417283612Z"
+    },
+    {
+      "public_id": "P-14",
+      "role": "analyzed",
+      "source_sample_id": "O2-0362",
+      "task_id": "B10",
+      "category": "basic",
+      "condition": "C1",
+      "repetition": 7,
+      "run_id": "B10-C1-model_a-r7-20261025T133513187774Z"
+    },
+    {
+      "public_id": "P-15",
+      "role": "analyzed",
+      "source_sample_id": "O2-0186",
+      "task_id": "B02",
+      "category": "basic",
+      "condition": "C4",
+      "repetition": 3,
+      "run_id": "B02-C4-model_a-r3-20261025T125050134809Z"
+    },
+    {
+      "public_id": "P-16",
+      "role": "analyzed",
+      "source_sample_id": "O2-0276",
+      "task_id": "S01",
+      "category": "stress",
+      "condition": "C3",
+      "repetition": 3,
+      "run_id": "S01-C3-model_a-r3-20261025T135504189922Z"
+    },
+    {
+      "public_id": "P-17",
+      "role": "analyzed",
+      "source_sample_id": "O2-0322",
+      "task_id": "S07",
+      "category": "stress",
+      "condition": "C4",
+      "repetition": 6,
+      "run_id": "S07-C4-model_a-r6-20261025T192635082702Z"
+    },
+    {
+      "public_id": "P-18",
+      "role": "analyzed",
+      "source_sample_id": "O2-0158",
+      "task_id": "S07",
+      "category": "stress",
+      "condition": "C2",
+      "repetition": 7,
+      "run_id": "S07-C2-model_a-r7-20261025T190514801129Z"
+    },
+    {
+      "public_id": "P-19",
+      "role": "analyzed",
+      "source_sample_id": "O2-0047",
+      "task_id": "B09",
+      "category": "basic",
+      "condition": "C4",
+      "repetition": 5,
+      "run_id": "B09-C4-model_a-r5-20261025T133309767212Z"
+    },
+    {
+      "public_id": "P-20",
+      "role": "analyzed",
+      "source_sample_id": "O2-0027",
+      "task_id": "B10",
+      "category": "basic",
+      "condition": "C2",
+      "repetition": 1,
+      "run_id": "B10-C2-model_a-r1-20261025T133514750524Z"
+    },
+    {
+      "public_id": "P-21",
+      "role": "analyzed",
+      "source_sample_id": "O2-0377",
+      "task_id": "B05",
+      "category": "basic",
+      "condition": "C1",
+      "repetition": 1,
+      "run_id": "B05-C1-model_a-r1-20261025T125334145474Z"
+    },
+    {
+      "public_id": "P-22",
+      "role": "analyzed",
+      "source_sample_id": "O2-0208",
+      "task_id": "S09",
+      "category": "stress",
+      "condition": "C1",
+      "repetition": 6,
+      "run_id": "S09-C1-model_a-r6-20261025T202050671385Z"
+    },
+    {
+      "public_id": "P-23",
+      "role": "analyzed",
+      "source_sample_id": "O2-0447",
+      "task_id": "S05",
+      "category": "stress",
+      "condition": "C2",
+      "repetition": 4,
+      "run_id": "S05-C2-model_a-r4-20261025T170443795644Z"
+    },
+    {
+      "public_id": "P-24",
+      "role": "analyzed",
+      "source_sample_id": "O2-0414",
+      "task_id": "S06",
+      "category": "stress",
+      "condition": "C4",
+      "repetition": 7,
+      "run_id": "S06-C4-model_a-r7-20261025T183939317292Z"
+    }
+  ]
+}

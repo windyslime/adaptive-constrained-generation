@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import hashlib
+from pathlib import Path
+
 from adaptive_constraints.checks import run_deterministic_checks
 from adaptive_constraints.domain import TaskSpec
 from adaptive_constraints.judge import ModelCheckReport, run_model_checks
@@ -32,10 +35,25 @@ class FakeJudge:
 
 def test_model_checks_uses_configured_judge_and_parses_json(tmp_path) -> None:
     fake = FakeJudge('{"status":"passed","evidence":["术语出现"],"confidence":0.95}')
-    report = run_model_checks(_task(), "术语", fake, config_path=__import__("pathlib").Path("configs/experiment.json"))
+    config_path = Path("configs/experiment.json")
+    report = run_model_checks(_task(), "术语", fake, config_path=config_path)
     assert report.status == "passed"
     assert report.confidence == 0.95
     assert fake.model_ids == ["judge"]
+    assert report.config_id == "judge"
+    assert report.model_name == "deepseek-flash"
+    assert report.platform == "deepseek"
+    assert report.temperature == 0.0
+    assert report.max_output_tokens == 8192
+    assert report.seed == 301
+    assert report.request_messages
+    assert report.timestamp
+    assert report.elapsed_ms == 1
+    assert report.request_id == "judge-request"
+    assert report.config_sha256 == hashlib.sha256(config_path.read_bytes()).hexdigest()
+    dumped = report.to_dict()
+    assert dumped["config_sha256"] == report.config_sha256
+    assert dumped["request_messages"] == list(report.request_messages)
 
 
 def test_invalid_json_and_low_confidence_need_review() -> None:

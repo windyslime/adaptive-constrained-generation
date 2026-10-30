@@ -1,0 +1,385 @@
+{
+  "file": "/Users/jerrywu/Documents/第46届海淀区青少年科技创新大赛/自适应约束工作流研究/docs/研究报告（公文格式）.docx",
+  "engine": "doc-k https://www.kimi.com/pages/dock/embed (final view)",
+  "browser": "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+  "pages": 25,
+  "rendered": 25,
+  "ms": 3793,
+  "nearBlankPages": [],
+  "fidelity": {
+    "verdict": "lossy",
+    "byCategory": {
+      "content-loss": 27,
+      "degraded": 893,
+      "interactivity-loss": 1,
+      "metadata-loss": 417,
+      "unknown": 0
+    },
+    "suppressed": [],
+    "findings": [
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/theme/theme1.xml",
+        "element": "a:fillStyleLst",
+        "count": 1,
+        "note": "主题填充样式表（a:fillStyleLst）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/theme/theme1.xml",
+        "element": "a:effectStyleLst",
+        "count": 1,
+        "note": "主题效果样式表（a:effectStyleLst）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/theme/theme1.xml",
+        "element": "a:bgFillStyleLst",
+        "count": 1,
+        "note": "主题背景填充样式表（a:bgFillStyleLst）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/document.xml",
+        "element": "w:pgMar",
+        "count": 1,
+        "note": "gutter 装订线不建模（非零时版心宽/位置偏移）"
+      },
+      {
+        "category": "interactivity-loss",
+        "severity": "medium",
+        "part": "word/settings.xml",
+        "element": "w:embedSystemFonts",
+        "count": 1,
+        "note": "嵌入字体开关与字体数据不随包保留"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:rFonts",
+        "count": 621,
+        "note": "rFonts/@hint（东亚字体提示）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:bCs",
+        "count": 129,
+        "note": "复杂脚本粗体（w:bCs）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:lvlJc",
+        "count": 27,
+        "note": "编号标签对齐（w:lvlJc）不建模"
+      },
+      {
+        "category": "content-loss",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:lvlOverride",
+        "count": 27,
+        "note": "编号级别覆盖（w:lvlOverride/w:startOverride）不建模（语料命中均行为中性，首例非中性出现再建模）"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/styles.xml",
+        "element": "w:color",
+        "count": 17,
+        "note": "主题色引用不建模（仅字面 hex 烧值）"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/styles.xml",
+        "element": "w:color",
+        "count": 9,
+        "note": "主题色明暗调整不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:rFonts",
+        "count": 9,
+        "note": "rFonts/@cs（复杂脚本字体）不建模（docDefaults/numbering lvl 等上下文；run/样式级已建模）"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:rFonts",
+        "count": 9,
+        "note": "rFonts/@hint（东亚字体提示）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/styles.xml",
+        "element": "w:color",
+        "count": 7,
+        "note": "主题色明暗调整不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/styles.xml",
+        "element": "w:rFonts",
+        "count": 6,
+        "note": "rFonts/@hint（东亚字体提示）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/styles.xml",
+        "element": "w:iCs",
+        "count": 6,
+        "note": "复杂脚本斜体（w:iCs）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/styles.xml",
+        "element": "w:bCs",
+        "count": 4,
+        "note": "复杂脚本粗体（w:bCs）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/theme/theme1.xml",
+        "element": "a:ln",
+        "count": 3,
+        "note": "线端样式（theme a:ln/@cap）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/theme/theme1.xml",
+        "element": "a:ln",
+        "count": 3,
+        "note": "复合线型（theme a:ln/@cmpd）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/theme/theme1.xml",
+        "element": "a:ln",
+        "count": 3,
+        "note": "线对齐（theme a:ln/@algn）不建模"
+      }
+    ]
+  },
+  "contactSheet": "contact-sheet.png",
+  "pageFiles": [
+    {
+      "page": 1,
+      "file": "page-01.png",
+      "textChars": 422,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 2,
+      "file": "page-02.png",
+      "textChars": 557,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 3,
+      "file": "page-03.png",
+      "textChars": 424,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 4,
+      "file": "page-04.png",
+      "textChars": 409,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 5,
+      "file": "page-05.png",
+      "textChars": 388,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 6,
+      "file": "page-06.png",
+      "textChars": 324,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 7,
+      "file": "page-07.png",
+      "textChars": 331,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 8,
+      "file": "page-08.png",
+      "textChars": 241,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 9,
+      "file": "page-09.png",
+      "textChars": 360,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 10,
+      "file": "page-10.png",
+      "textChars": 472,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 11,
+      "file": "page-11.png",
+      "textChars": 384,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 12,
+      "file": "page-12.png",
+      "textChars": 454,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 13,
+      "file": "page-13.png",
+      "textChars": 393,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 14,
+      "file": "page-14.png",
+      "textChars": 371,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 15,
+      "file": "page-15.png",
+      "textChars": 338,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 16,
+      "file": "page-16.png",
+      "textChars": 472,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 17,
+      "file": "page-17.png",
+      "textChars": 444,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 18,
+      "file": "page-18.png",
+      "textChars": 417,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 19,
+      "file": "page-19.png",
+      "textChars": 406,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 20,
+      "file": "page-20.png",
+      "textChars": 419,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 21,
+      "file": "page-21.png",
+      "textChars": 376,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 22,
+      "file": "page-22.png",
+      "textChars": 379,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 23,
+      "file": "page-23.png",
+      "textChars": 431,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 24,
+      "file": "page-24.png",
+      "textChars": 509,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 25,
+      "file": "page-25.png",
+      "textChars": 99,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    }
+  ]
+}

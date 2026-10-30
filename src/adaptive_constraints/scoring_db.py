@@ -442,7 +442,18 @@ class ScoringDatabase:
                 return "final_complete"
             return "reference_ready"
 
-    def export_ratings(self, format: ExportFormat, destination: Path) -> Path:
+    def export_ratings(
+        self, format: ExportFormat, destination: Path, *, include_rater: bool = False
+    ) -> Path:
+        """Write rating events to disk.
+
+        The default export is de-identified: it drops ``rater_id`` so the file can
+        be shared or archived without attributing scores to a person. Reliability
+        statistics need the rater pairing, so pass ``include_rater=True`` for a
+        separate export that keeps the pseudonymous rater id. Keep the two files
+        distinguishable by name; never overwrite the de-identified one with it.
+        """
+
         if format not in ("csv", "json"):
             raise ValueError("format must be 'csv' or 'json'")
         destination = Path(destination)
@@ -450,8 +461,9 @@ class ScoringDatabase:
             destination = destination / f"ratings.{format}"
         destination.parent.mkdir(parents=True, exist_ok=True)
         events = self.events()
-        records = [
-            {
+        records = []
+        for event in events:
+            record = {
                 "sample_id": event.sample_id,
                 "phase": event.phase,
                 "category": event.category,
@@ -460,27 +472,32 @@ class ScoringDatabase:
                 "notes": event.notes,
                 "created_at": event.created_at,
             }
-            for event in events
-        ]
+            if include_rater:
+                record["rater_id"] = event.rater_id
+            records.append(record)
         if format == "json":
             destination.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
         else:
-            fields = ["sample_id", "phase", "category", *DIMENSIONS, "common_score", "notes", "created_at"]
+            fields = ["sample_id"]
+            if include_rater:
+                fields.append("rater_id")
+            fields += ["phase", "category", *DIMENSIONS, "common_score", "notes", "created_at"]
             with destination.open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=fields)
                 writer.writeheader()
                 for record in records:
-                    writer.writerow(
-                        {
-                            "sample_id": record["sample_id"],
-                            "phase": record["phase"],
-                            "category": record["category"],
-                            **record["scores"],
-                            "common_score": record["common_score"],
-                            "notes": record["notes"],
-                            "created_at": record["created_at"],
-                        }
-                    )
+                    row = {
+                        "sample_id": record["sample_id"],
+                        "phase": record["phase"],
+                        "category": record["category"],
+                        **record["scores"],
+                        "common_score": record["common_score"],
+                        "notes": record["notes"],
+                        "created_at": record["created_at"],
+                    }
+                    if include_rater:
+                        row["rater_id"] = record["rater_id"]
+                    writer.writerow({field: row[field] for field in fields})
         return destination
 
 
@@ -519,8 +536,8 @@ def save_final_rating(sample_id: str, rater_id: str, scores: dict[str, int], not
     return get_database().save_final_rating(sample_id, rater_id, scores, notes)
 
 
-def export_ratings(format: ExportFormat, destination: Path) -> Path:
-    return get_database().export_ratings(format, destination)
+def export_ratings(format: ExportFormat, destination: Path, *, include_rater: bool = False) -> Path:
+    return get_database().export_ratings(format, destination, include_rater=include_rater)
 
 
 RatingDatabase = ScoringDatabase

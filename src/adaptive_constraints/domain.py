@@ -19,7 +19,7 @@ class StrictModel(BaseModel):
 class ModelSpec(StrictModel):
     id: str = Field(min_length=1)
     name: str = Field(min_length=1)
-    platform: Literal["siliconflow"]
+    platform: Literal["deepseek", "siliconflow"]
     temperature: float = Field(ge=0, le=2)
     max_output_tokens: int = Field(gt=0)
     seeds: tuple[int, ...] = Field(min_length=1)
@@ -48,8 +48,8 @@ class ExperimentConfig(StrictModel):
     def validate_experiment_shape(self) -> "ExperimentConfig":
         if len(self.conditions) != 4 or set(self.conditions) != {"C1", "C2", "C3", "C4"}:
             raise ValueError("workflow conditions must contain exactly C1, C2, C3, and C4")
-        if len(self.models) != 2:
-            raise ValueError("exactly two tested models are required")
+        if len(self.models) != 1:
+            raise ValueError("exactly one tested model is required")
         if self.judge_model.id in {model.id for model in self.models}:
             raise ValueError("judge model must be distinct from tested models")
         return self
@@ -119,9 +119,13 @@ class RunManifest(StrictModel):
     task_id: str = Field(min_length=1)
     condition_id: WorkflowCondition
     model_id: str = Field(min_length=1)
+    config_id: str | None = None
+    model: str | None = None
+    platform: str | None = None
     repetition: int = Field(ge=1)
     difficulty: DifficultyLevel
     round_count: Literal[3, 9]
     status: Literal["planned", "running", "completed", "failed"]
     created_at: datetime
+    config_sha256: str | None = None
     request_parameters: dict[str, object]

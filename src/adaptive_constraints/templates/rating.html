@@ -28,7 +28,7 @@
       <label class="check-filter"><input type="checkbox" {% if conflict_filter %}checked{% endif %} onchange="location.href='/rating?rater_id={{ rater_id }}&status={{ status_filter }}&conflict=' + (this.checked ? 'true' : 'false')"> 只看冲突标记</label>
     </nav>
   </section>
-  <section class="toolbar"><span>评分者：{{ rater_id }}</span><span class="toolbar-actions"><a href="/export/csv">导出 CSV</a><a href="/export/json">导出 JSON</a></span></section>
+  <section class="toolbar"><span>评分者：{{ rater_id }}</span><span class="toolbar-actions"><a href="/export/csv">导出 CSV（脱敏）</a><a href="/export/json">导出 JSON（脱敏）</a><a href="/export/csv?raters=1">导出 CSV（含评分者，算 κ 用）</a></span></section>
   <section class="sample-list">
   {% for entry in entries %}
     <a class="sample-row" href="/rating/{{ entry.sample.sample_id }}?rater_id={{ rater_id }}">
@@ -38,7 +38,7 @@
       {% if entry.has_conflict %}<span class="conflict-chip">冲突</span>{% endif %}
       <span class="state state-{{ entry.state }}">{% if entry.state == 'initial_pending' %}待初评{% elif entry.state == 'reference_ready' %}待复评{% else %}已完成{% endif %}</span>
     </a>
-  {% else %}<p class="empty">当前筛选条件下没有样本。</p>{% endfor %}
+  {% else %}<p class="empty">{% if progress.total == 0 %}数据库里还没有注册任何样本，所以列表是空的。请确认 <code>--db</code> 指向的是评分库。{% else %}当前筛选条件下没有样本。{% endif %}</p>{% endfor %}
   </section>
 {% else %}
   <div class="page-meta"><span>样本 {{ sample.sample_id }}</span><span>评分阶段：{% if state == 'initial_pending' %}初评{% elif state == 'reference_ready' %}复评{% else %}已完成{% endif %}</span></div>

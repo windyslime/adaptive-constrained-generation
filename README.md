@@ -6,6 +6,15 @@
 
 项目从需求、题库、实验协议和结果开始建立，所有正式材料均以本项目目录中的文件为准。
 
+## 当前正式设计（协议 v2.0）
+
+- 唯一被测模型：`zai-org/GLM-4.5-Air`（配置 ID `model_a`），硅基流动托管 API。**不是本地推理**；该模型 106B MoE，本机 24GB 内存无法本地部署。
+- judge：`deepseek-flash`（DeepSeek），独立于被测模型；仍只作辅助证据，冲突交人工复核。
+- 语料：v2.0，已清除“必须保留1：…”模板占位检查值，`must_include`/`forbidden` 和 `contains`/`forbidden` 检查值均为任务主题词或明确禁用语。
+- 20 个任务（10 basic + 10 stress）× C1--C4 × 3/5/7 次重复 = **456 个 run、2904 轮调用**。
+- 正式运行目录：`results/formal/runs`。v1.1 的 API 结果已按用户要求丢弃。
+- 凭证：DeepSeek judge 读取项目根目录 `API`（gitignored）；SiliconFlow 被测模型读取本机 `.env`（默认 `/Users/jerrywu/Documents/jrjs/.env`，可用 `SILICONFLOW_ENV_FILE` 覆盖），密钥不写入仓库或结果。
+
 ## 目录
 
 - `docs/`：方法说明、实验协议和研究报告

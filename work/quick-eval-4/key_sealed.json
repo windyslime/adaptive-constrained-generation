@@ -1,0 +1,43 @@
+{
+  "status": "SEALED — open only after you have submitted all four ratings",
+  "warning": "n=1 per condition: descriptive only, no kappa, no significance test",
+  "seed": 4602,
+  "rows": [
+    {
+      "public_id": "Q-01",
+      "source_sample_id": "O2-0361",
+      "task_id": "S05",
+      "category": "stress",
+      "condition": "C4",
+      "repetition": 2,
+      "run_id": "S05-C4-model_a-r2-20261025T172843543965Z"
+    },
+    {
+      "public_id": "Q-02",
+      "source_sample_id": "O2-0435",
+      "task_id": "S06",
+      "category": "stress",
+      "condition": "C2",
+      "repetition": 7,
+      "run_id": "S06-C2-model_a-r7-20261025T180542863897Z"
+    },
+    {
+      "public_id": "Q-03",
+      "source_sample_id": "O2-0189",
+      "task_id": "B06",
+      "category": "basic",
+      "condition": "C3",
+      "repetition": 5,
+      "run_id": "B06-C3-model_a-r5-20261025T125518531046Z"
+    },
+    {
+      "public_id": "Q-04",
+      "source_sample_id": "O2-0246",
+      "task_id": "B02",
+      "category": "basic",
+      "condition": "C1",
+      "repetition": 1,
+      "run_id": "B02-C1-model_a-r1-20261025T125050128310Z"
+    }
+  ]
+}

@@ -6,12 +6,22 @@ from pathlib import Path
 
 import pytest
 
-from adaptive_constraints.reproducibility import ReproducibilityError, verify_artifact_integrity, verify_experiment_inputs
+from adaptive_constraints.reproducibility import (
+    ReproducibilityError,
+    verify_artifact_integrity,
+    verify_experiment_inputs,
+    verify_matrix_completeness,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs" / "experiment.json"
 TASK_INDEX = ROOT / "data" / "tasks" / "index.json"
+TIMESTAMP = "2026-10-25T00:00:00+00:00"
+_CONFIG_MODEL = json.loads(CONFIG.read_text(encoding="utf-8"))["models"][0]
+MODEL_ID = str(_CONFIG_MODEL["id"])
+MODEL_NAME = str(_CONFIG_MODEL["name"])
+MODEL_PLATFORM = str(_CONFIG_MODEL["platform"])
 
 
 def _config_hash(path: Path = CONFIG) -> str:
@@ -23,19 +33,21 @@ def _manifest_record(config_hash: str | None = None, **overrides: object) -> dic
         "run_id": "B01-C4-model_a-r1-test",
         "task_id": "B01",
         "condition_id": "C4",
-        "model_id": "model_a",
+        "model_id": MODEL_ID,
+        "config_id": MODEL_ID,
+        "model": MODEL_NAME,
+        "platform": MODEL_PLATFORM,
         "repetition": 1,
         "difficulty": "simple",
         "round_count": 3,
         "status": "completed",
+        "config_sha256": config_hash,
         "request_parameters": {
             "temperature": 0.7,
-            "max_output_tokens": 1600,
+            "max_output_tokens": 8192,
             "seed": 101,
         },
     }
-    if config_hash is not None:
-        record["config_sha256"] = config_hash
     record.update(overrides)
     return record
 
@@ -54,10 +66,14 @@ def _write_run(run_root: Path, *, response_rounds: tuple[int, ...] = (1, 2, 3), 
         request = {
             "run_id": record["run_id"],
             "round": number,
-            "model_id": "model_a",
+            "config_id": MODEL_ID,
+            "model_id": MODEL_ID,
+            "model": MODEL_NAME,
+            "platform": MODEL_PLATFORM,
             "temperature": 0.7,
-            "max_output_tokens": 1600,
+            "max_output_tokens": 8192,
             "seed": 101,
+            "timestamp": TIMESTAMP,
             "messages": [],
             "config_sha256": _config_hash(),
         }
@@ -66,10 +82,14 @@ def _write_run(run_root: Path, *, response_rounds: tuple[int, ...] = (1, 2, 3), 
             response = {
                 "run_id": record["run_id"],
                 "round": number,
-                "model_id": "model_a",
+                "config_id": MODEL_ID,
+                "model_id": MODEL_ID,
+                "model": MODEL_NAME,
+                "platform": MODEL_PLATFORM,
                 "temperature": 0.7,
-                "max_output_tokens": 1600,
+                "max_output_tokens": 8192,
                 "seed": 101,
+                "timestamp": TIMESTAMP,
                 "text": response_text,
                 "error": None,
                 "config_sha256": _config_hash(),
@@ -107,7 +127,7 @@ def test_wrong_task_count_is_rejected(tmp_path: Path) -> None:
 
 def test_api_key_leakage_is_rejected(tmp_path: Path) -> None:
     run_root = tmp_path / "runs"
-    _write_run(run_root, response_text="Authorization: Bearer sk-test-key-1234")
+    _write_run(run_root, response_text="Authorization: Bearer " + "sk-" + "test-key-1234")
     with pytest.raises(ReproducibilityError, match="secret"):
         verify_artifact_integrity(run_root)
 
@@ -130,3 +150,24 @@ def test_corrupted_run_directory_is_rejected(tmp_path: Path) -> None:
     (run_dir / "round-02.response.json").write_text("{not-json", encoding="utf-8")
     with pytest.raises(ReproducibilityError, match="invalid JSON"):
         verify_artifact_integrity(run_root)
+
+
+def test_matrix_completeness_rejects_missing_cells(tmp_path: Path) -> None:
+    run_root = tmp_path / "runs"
+    run_root.mkdir()
+    _write_manifest(run_root / "manifest.json", _manifest_record(_config_hash()))
+    with pytest.raises(ReproducibilityError, match="missing 455 matrix cells"):
+        verify_matrix_completeness(run_root, CONFIG, TASK_INDEX)
+
+
+def test_matrix_completeness_rejects_duplicate_cells(tmp_path: Path) -> None:
+    run_root = tmp_path / "runs"
+    run_root.mkdir()
+    first = _manifest_record(_config_hash())
+    second = dict(first, run_id="B01-C4-model_a-r1-duplicate")
+    (run_root / "manifest.json").write_text(
+        json.dumps(first, ensure_ascii=False) + "\n" + json.dumps(second, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ReproducibilityError, match="duplicate matrix cell"):
+        verify_matrix_completeness(run_root, CONFIG, TASK_INDEX)

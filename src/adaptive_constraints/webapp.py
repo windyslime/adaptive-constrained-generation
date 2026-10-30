@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import json
 import re
+import sqlite3
 import urllib.parse
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -73,7 +74,34 @@ def _as_strings(value: Any) -> tuple[str, ...]:
     return ()
 
 
-def _json_documents(root: Path) -> list[tuple[Path, Any]]:
+_DOCUMENT_CACHE: dict[Path, list[tuple[Path, Any]]] = {}
+_LABEL_CACHE: dict[Path, dict[str, str]] = {}
+_MATCH_CACHE: dict[Path, dict[str, list[tuple[Path, Mapping[str, Any]]]]] = {}
+
+
+def _document_key(root: Path) -> Path:
+    try:
+        return root.resolve()
+    except OSError:  # pragma: no cover - defensive
+        return root
+
+
+def clear_artifact_cache() -> None:
+    """Forget parsed artifacts.
+
+    Artifact directories are read-only inputs for the duration of a rating
+    session, so the parse result is cached. Call this if a tool regenerates the
+    artifact tree in place and the page must pick it up without a restart.
+    """
+
+    _DOCUMENT_CACHE.clear()
+    _LABEL_CACHE.clear()
+    _MATCH_CACHE.clear()
+
+
+def _parse_documents(root: Path) -> list[tuple[Path, Any]]:
+    """Read and parse every JSON/JSONL file under the artifact root."""
+
     if not root.exists():
         return []
     documents: list[tuple[Path, Any]] = []
@@ -88,6 +116,16 @@ def _json_documents(root: Path) -> list[tuple[Path, Any]]:
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             continue
         documents.append((path, value))
+    return documents
+
+
+def _json_documents(root: Path) -> list[tuple[Path, Any]]:
+    key = _document_key(root)
+    cached = _DOCUMENT_CACHE.get(key)
+    if cached is not None:
+        return cached
+    documents = _parse_documents(root)
+    _DOCUMENT_CACHE[key] = documents
     return documents
 
 
@@ -179,14 +217,37 @@ def _read_text_outputs(directory: Path) -> list[dict[str, str]]:
     return outputs
 
 
+def _document_matches(artifact_root: Path) -> dict[str, list[tuple[Path, Mapping[str, Any]]]]:
+    """Index parsed artifacts by every id they could be looked up with.
+
+    ``_payload_matches`` accepts three ways for a document to belong to a
+    sample: the payload carries that id, the id appears in the file path, or the
+    file stem is the id. Indexing all three once turns a per-sample scan over the
+    whole artifact tree into a dict lookup.
+    """
+
+    key = _document_key(artifact_root)
+    cached = _MATCH_CACHE.get(key)
+    if cached is not None:
+        return cached
+    index: dict[str, dict[tuple[Path, int], Mapping[str, Any]]] = {}
+    for path, payload in _json_documents(artifact_root):
+        for position, candidate in enumerate(_mapping_candidates(payload)):
+            lookup_ids = {_candidate_sample_id(path, candidate), path.stem, *path.parts}
+            for lookup in lookup_ids:
+                if lookup:
+                    index.setdefault(lookup, {}).setdefault((path, position), candidate)
+    resolved = {
+        lookup: [(path, candidate) for (path, _position), candidate in entries.items()]
+        for lookup, entries in index.items()
+    }
+    _MATCH_CACHE[key] = resolved
+    return resolved
+
+
 def _artifact_sample(sample_id: str, category: str, artifact_root: Path, labels: Mapping[str, str]) -> ArtifactSample:
     result = ArtifactSample(sample_id=sample_id, category=category)
-    documents = _json_documents(artifact_root)
-    matches: list[tuple[Path, Mapping[str, Any]]] = []
-    for path, payload in documents:
-        for candidate in _mapping_candidates(payload):
-            if _payload_matches(sample_id, path, candidate):
-                matches.append((path, candidate))
+    matches: list[tuple[Path, Mapping[str, Any]]] = _document_matches(artifact_root).get(sample_id, [])
 
     task: Mapping[str, Any] = {}
     output_candidates: list[dict[str, str]] = []
@@ -242,6 +303,10 @@ def _artifact_sample(sample_id: str, category: str, artifact_root: Path, labels:
 
 
 def _condition_labels(artifact_root: Path) -> dict[str, str]:
+    key = _document_key(artifact_root)
+    cached = _LABEL_CACHE.get(key)
+    if cached is not None:
+        return cached
     keys: set[str] = set()
     for path, payload in _json_documents(artifact_root):
         for candidate in _mapping_candidates(payload):
@@ -253,7 +318,9 @@ def _condition_labels(artifact_root: Path) -> dict[str, str]:
                 model = model or _as_text(nested.get("model_id"))
             if condition or model:
                 keys.add(f"{condition}|{model}")
-    return {key: f"匿名条件 {index:02d}" for index, key in enumerate(sorted(keys), 1)}
+    labels = {key: f"匿名条件 {index:02d}" for index, key in enumerate(sorted(keys), 1)}
+    _LABEL_CACHE[_document_key(artifact_root)] = labels
+    return labels
 
 
 def _registered_samples(database: ScoringDatabase) -> list[tuple[str, str]]:
@@ -328,6 +395,81 @@ def _template_context(request: Request, sample: ArtifactSample, rubric: Rubric, 
     return context
 
 
+def _sample_count(db_path: Path) -> int | None:
+    if not db_path.exists():
+        return None
+    try:
+        with sqlite3.connect(db_path) as connection:
+            row = connection.execute("SELECT COUNT(*) FROM samples").fetchone()
+    except sqlite3.Error:
+        return None
+    return int(row[0]) if row else 0
+
+
+def _nearby_artifact_dirs(missing: Path, limit: int = 5) -> list[Path]:
+    """Suggest existing directories with the same name, e.g. results/formal/runs."""
+
+    target = missing.name
+    if not target:
+        return []
+    found: list[Path] = []
+    cwd = Path.cwd()
+    for path in sorted(cwd.rglob(target)):
+        if not path.is_dir() or path == missing:
+            continue
+        relative = path.relative_to(cwd)
+        if len(relative.parts) > 4:
+            continue
+        found.append(relative)
+        if len(found) == limit:
+            break
+    return found
+
+
+def preflight(db_path: str | Path, artifact_root: str | Path) -> tuple[list[str], list[str]]:
+    """Check the two inputs before starting the server.
+
+    Returns ``(errors, notes)``. An empty sample list or a missing artifact
+    directory otherwise shows up as a blank page with no explanation, so the CLI
+    reports both up front instead of letting the user guess.
+    """
+
+    errors: list[str] = []
+    notes: list[str] = []
+    root = Path(artifact_root)
+    if not root.is_dir():
+        errors.append(f"artifact 目录不存在：{root}")
+        candidates = _nearby_artifact_dirs(root)
+        for candidate in candidates:
+            errors.append(f"  也许你想用：{candidate}")
+        if not candidates:
+            errors.append("  请指定包含 run 记录的目录，例如 --artifacts results/formal/runs")
+    else:
+        count = sum(
+            1
+            for path in root.rglob("*")
+            if path.is_file() and path.suffix.lower() in {".json", ".jsonl"}
+        )
+        if count == 0:
+            errors.append(f"artifact 目录里没有 JSON/JSONL 文件：{root}")
+        else:
+            notes.append(f"产物：{count} 个 JSON/JSONL 文件（{root}）")
+
+    db = Path(db_path)
+    samples = _sample_count(db)
+    if samples is None:
+        notes.append(f"数据库：{db}（不存在或是空的，将新建）")
+        notes.append("  新建的库不会自动注册样本，评分列表会是空的。")
+    else:
+        notes.append(f"样本：{samples} 个（{db}）")
+        if samples == 0:
+            notes.append(
+                "  数据库里没有注册样本，列表会是空的：确认 --db 指向评分库，"
+                "或先运行 scripts/build_blind_subset.py 生成盲评包。"
+            )
+    return errors, notes
+
+
 def create_app(db_path: str | Path, artifact_root: str | Path) -> FastAPI:
     """Create a self-contained local FastAPI rating application."""
 
@@ -340,19 +482,32 @@ def create_app(db_path: str | Path, artifact_root: str | Path) -> FastAPI:
     app.state.templates = templates
     app.mount("/static", StaticFiles(directory=str(_STATIC_ROOT)), name="static")
 
-    def sample_view(sample_id: str) -> tuple[ArtifactSample, Rubric]:
-        registered = dict(_registered_samples(database))
-        if sample_id not in registered:
+    def sample_view(
+        sample_id: str, registered: Mapping[str, str] | None = None
+    ) -> tuple[ArtifactSample, Rubric]:
+        lookup = dict(registered) if registered is not None else dict(_registered_samples(database))
+        if sample_id not in lookup:
             raise UnknownSampleError(f"unknown sample: {sample_id}")
         labels = _condition_labels(artifact_path)
-        sample = _artifact_sample(sample_id, registered[sample_id], artifact_path, labels)
-        return sample, get_rubric(registered[sample_id])
+        sample = _artifact_sample(sample_id, lookup[sample_id], artifact_path, labels)
+        return sample, get_rubric(lookup[sample_id])
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    async def favicon() -> Response:
+        # Browsers ask for this unprompted; answering keeps the console clean.
+        return Response(status_code=204)
+
+    @app.get("/", include_in_schema=False)
+    async def root(request: Request) -> RedirectResponse:
+        query = request.url.query
+        return RedirectResponse(url=f"/rating{'?' + query if query else ''}", status_code=307)
 
     @app.get("/rating", response_class=HTMLResponse)
     async def rating_index(request: Request, status: str = "all", conflict: bool = False, rater_id: str | None = None) -> HTMLResponse:
         rater = _rater_id(request, rater_id)
         entries: list[dict[str, Any]] = []
-        for sample_id, category in _registered_samples(database):
+        registered = dict(_registered_samples(database))
+        for sample_id in registered:
             state = database.state(sample_id, rater)
             events = database.events(sample_id=sample_id, rater_id=rater)
             has_conflict = any(_CONFLICT_PREFIX in event.notes for event in events)
@@ -364,10 +519,10 @@ def create_app(db_path: str | Path, artifact_root: str | Path) -> FastAPI:
                 continue
             if conflict and not has_conflict:
                 continue
-            sample, _ = sample_view(sample_id)
+            sample, _ = sample_view(sample_id, registered)
             entries.append({"sample": sample, "state": state, "has_conflict": has_conflict})
-        total = len(_registered_samples(database))
-        complete = sum(database.state(sample_id, rater) == "final_complete" for sample_id, _ in _registered_samples(database))
+        total = len(registered)
+        complete = sum(database.state(sample_id, rater) == "final_complete" for sample_id in registered)
         return templates.TemplateResponse(
             request=request,
             name="rating.html",
@@ -478,8 +633,10 @@ def create_app(db_path: str | Path, artifact_root: str | Path) -> FastAPI:
     async def export_ratings(request: Request, format: str) -> FileResponse | HTMLResponse:
         if format not in {"csv", "json"}:
             return _error(400, "导出格式必须是 csv 或 json")
-        destination = database.path.parent / "exports" / f"ratings.{format}"
-        database.export_ratings(format, destination)  # type: ignore[arg-type]
+        include_rater = str(request.query_params.get("raters", "")).strip().lower() in {"1", "true", "yes"}
+        suffix = "_with_raters" if include_rater else ""
+        destination = database.path.parent / "exports" / f"ratings{suffix}.{format}"
+        database.export_ratings(format, destination, include_rater=include_rater)  # type: ignore[arg-type]
         media_type = "text/csv; charset=utf-8" if format == "csv" else "application/json"
         return FileResponse(destination, media_type=media_type, filename=destination.name)
 

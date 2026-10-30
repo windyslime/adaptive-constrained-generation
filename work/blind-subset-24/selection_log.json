@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-10-30T14:30:23Z",
+  "seed": 4601,
+  "rule": "stratified by (category, condition); within stratum, seed-shuffled draw preferring distinct task_id; ids assigned after an independent shuffle",
+  "per_stratum": 3,
+  "analyzed_samples": 24,
+  "calibration_samples": 2,
+  "per_condition_n": 6,
+  "minimum_detectable_effect_d": 1.62,
+  "raters": 2,
+  "inputs": {
+    "packets": {
+      "path": "results/formal/observer_blind_packets_v2.jsonl",
+      "sha256": "be30b349aed5614edcd99c30dc3abb7b5eed5941a87879f1189ba94c544bb7e2"
+    },
+    "evidence": {
+      "path": "/Users/jerrywu/Documents/第46届海淀区青少年科技创新大赛/自适应约束工作流研究/results/formal/observer_evidence_packets.jsonl",
+      "sha256": "943c7f13214c8e56b25822af23b2824d88e182d02f00d3c414746fcc333e1b39"
+    },
+    "design": {
+      "path": "/Users/jerrywu/Documents/第46届海淀区青少年科技创新大赛/自适应约束工作流研究/results/formal/observer_2_hypothesis_rerating.jsonl",
+      "sha256": "aa9dfd5ddf327c662eaef3732c1c7abc91f40943677752f8f8be5e8eff1189a7"
+    }
+  }
+}

@@ -24,6 +24,7 @@ __all__ = [
     "sha256_file",
     "verify_artifact_integrity",
     "verify_experiment_inputs",
+    "verify_matrix_completeness",
 ]
 
 
@@ -356,7 +357,13 @@ def _validate_index(index_path: Path) -> tuple[dict[str, dict[str, Any]], list[s
 
 def _artifact_paths(run_dir: Path, round_number: int, kind: str) -> list[Path]:
     pattern = re.compile(rf"^round-{round_number:02d}(?:\.attempt-\d+)?\.{kind}\.json$")
-    return sorted(path for path in run_dir.iterdir() if path.is_file() and pattern.match(path.name))
+    paths = [path for path in run_dir.iterdir() if path.is_file() and pattern.match(path.name)]
+
+    def attempt_rank(path: Path) -> int:
+        match = re.search(r"\.attempt-(\d+)\.", path.name)
+        return int(match.group(1)) if match else 1
+
+    return sorted(paths, key=attempt_rank)
 
 
 def _json_artifact(path: Path, issues: list[str]) -> object | None:
@@ -420,6 +427,8 @@ def _verify_one_run(
         "max_output_tokens": parameters.get("max_output_tokens"),
         "seed": parameters.get("seed"),
     }
+    expected_config_id = latest.get("config_id") or model_id
+    expected_model_name = latest.get("model") if isinstance(latest.get("model"), str) else None
     for key, value in expected_artifact_metadata.items():
         if value is None:
             issues.append(f"{run_dir}: request_parameters is missing {key}")
@@ -452,6 +461,16 @@ def _verify_one_run(
             for key, value in expected_artifact_metadata.items():
                 if request.get(key) != value:
                     issues.append(f"{request_paths[-1]}: {key} does not match manifest")
+            if not request.get("config_sha256"):
+                issues.append(f"{request_paths[-1]}: request is missing config_sha256")
+            elif expected_config_hash and request.get("config_sha256") != expected_config_hash:
+                issues.append(f"{request_paths[-1]}: config_sha256 does not match experiment config")
+            if request.get("config_id") != expected_config_id:
+                issues.append(f"{request_paths[-1]}: config_id does not match manifest")
+            if not request.get("timestamp"):
+                issues.append(f"{request_paths[-1]}: request is missing timestamp")
+            if expected_model_name and request.get("model") != expected_model_name:
+                issues.append(f"{request_paths[-1]}: model name does not match manifest")
         if isinstance(response, Mapping):
             if response.get("run_id") not in (None, run_id):
                 issues.append(f"{response_paths[-1]}: run_id does not match manifest")
@@ -462,6 +481,16 @@ def _verify_one_run(
             for key, value in expected_artifact_metadata.items():
                 if response.get(key) != value:
                     issues.append(f"{response_paths[-1]}: {key} does not match manifest")
+            if not response.get("config_sha256"):
+                issues.append(f"{response_paths[-1]}: response is missing config_sha256")
+            elif expected_config_hash and response.get("config_sha256") != expected_config_hash:
+                issues.append(f"{response_paths[-1]}: config_sha256 does not match experiment config")
+            if response.get("config_id") != expected_config_id:
+                issues.append(f"{response_paths[-1]}: config_id does not match manifest")
+            if not response.get("timestamp"):
+                issues.append(f"{response_paths[-1]}: response is missing timestamp")
+            if expected_model_name and response.get("model") != expected_model_name:
+                issues.append(f"{response_paths[-1]}: model name does not match manifest")
     if len(hashes) > 1:
         issues.append(f"{run_dir}: config hash differs between manifest and artifacts")
     for value in hashes:
@@ -536,8 +565,8 @@ def verify_experiment_inputs(config_path: Path, task_index: Path, manifest_path:
         tested_models = {model.id: model for model in config.models}
         if len(config.conditions) != 4 or set(config.conditions) != {"C1", "C2", "C3", "C4"}:
             issues.append("experiment config must define exactly workflows C1, C2, C3, and C4")
-        if len(config.models) != 2:
-            issues.append("experiment config must define exactly two tested models")
+        if len(config.models) != 1:
+            issues.append("experiment config must define exactly one tested model")
         if config.judge_model.id in tested_models:
             issues.append("judge model must be distinct from tested models")
         if config.rounds.basic != 3 or config.rounds.stress != 9:
@@ -574,7 +603,7 @@ def verify_experiment_inputs(config_path: Path, task_index: Path, manifest_path:
         model_id = str(record.get("model_id", ""))
         model = tested_models.get(model_id)
         if model is None:
-            issues.append(f"run {run_id}: model must be one of the two tested models")
+            issues.append(f"run {run_id}: model must be the configured tested model")
         parameters = record.get("request_parameters")
         if model is not None:
             if not isinstance(parameters, Mapping):
@@ -619,4 +648,95 @@ def verify_experiment_inputs(config_path: Path, task_index: Path, manifest_path:
         checked_runs=len(latest),
         checked_rounds=checked_rounds,
         config_sha256=config_hash,
+    )
+
+
+def _expected_matrix(
+    config: object,
+    task_map: Mapping[str, Mapping[str, Any]],
+) -> dict[tuple[str, str, str, int], tuple[str, int]]:
+    expected: dict[tuple[str, str, str, int], tuple[str, int]] = {}
+    for task_id, entry in task_map.items():
+        category = str(entry.get("category", ""))
+        repetitions = int(entry.get("repetitions", 0))
+        round_count = 3 if category == "basic" else 9
+        for condition in config.conditions:  # type: ignore[attr-defined]
+            for model in config.models:  # type: ignore[attr-defined]
+                for repetition in range(1, repetitions + 1):
+                    expected[(task_id, condition, model.id, repetition)] = (model.name, round_count)
+    return expected
+
+
+def verify_matrix_completeness(
+    run_root: Path,
+    config_path: Path,
+    task_index: Path,
+) -> VerificationReport:
+    """Require exactly one completed run for every planned matrix cell.
+
+    The per-run verifier cannot detect a partially executed matrix because it
+    only inspects runs that exist.  Formal analysis must not start from a
+    subset, so this check derives the expected task x condition x model x
+    repetition grid from the frozen config and index and rejects missing,
+    duplicate, failed, or unexpected cells.
+    """
+
+    run_root = Path(run_root)
+    config_path = Path(config_path)
+    config = load_experiment_config(config_path)
+    config_hash = sha256_file(config_path)
+    task_map, issues = _validate_index(Path(task_index))
+    expected = _expected_matrix(config, task_map)
+    records, manifest_issues = _read_manifest(run_root)
+    issues.extend(manifest_issues)
+    latest = _latest_records(records)
+    if not latest:
+        issues.append(f"{run_root}: manifest contains no run records")
+
+    seen: dict[tuple[str, str, str, int], str] = {}
+    checked_rounds = 0
+    for run_id, record in latest.items():
+        if record.get("status") != "completed":
+            issues.append(f"run {run_id}: matrix cell is not completed (status={record.get('status')!r})")
+        task_id = str(record.get("task_id", ""))
+        condition_id = str(record.get("condition_id", ""))
+        model_id = str(record.get("model_id", ""))
+        try:
+            repetition = int(record.get("repetition", 0))
+        except (TypeError, ValueError):
+            repetition = 0
+        key = (task_id, condition_id, model_id, repetition)
+        if key in seen:
+            issues.append(f"run {run_id}: duplicate matrix cell of {seen[key]}")
+            continue
+        seen[key] = run_id
+        if key not in expected:
+            issues.append(f"run {run_id}: unexpected matrix cell {key}")
+            continue
+        expected_model_name, expected_rounds = expected[key]
+        if record.get("model") not in (None, expected_model_name):
+            issues.append(f"run {run_id}: model name does not match config")
+        if record.get("round_count") != expected_rounds:
+            issues.append(f"run {run_id}: round_count must be {expected_rounds} for {task_id}")
+        try:
+            checked_rounds += int(record.get("round_count", 0))
+        except (TypeError, ValueError):
+            pass
+
+    missing = sorted(set(expected) - set(seen))
+    if missing:
+        preview = ", ".join(str(item) for item in missing[:12])
+        issues.append(f"{run_root}: missing {len(missing)} matrix cells; first: {preview}")
+    expected_rounds_total = sum(rounds for _name, rounds in expected.values())
+    if checked_rounds != expected_rounds_total:
+        issues.append(
+            f"{run_root}: completed round count {checked_rounds} does not equal expected {expected_rounds_total}"
+        )
+    return _finish(
+        "matrix",
+        issues,
+        checked_runs=len(latest),
+        checked_rounds=checked_rounds,
+        config_sha256=config_hash,
+        warnings=[f"expected_runs={len(expected)}", f"expected_rounds={expected_rounds_total}"],
     )

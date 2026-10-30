@@ -14,24 +14,16 @@ def _experiment_config() -> dict:
             {
                 "id": "model_a",
                 "name": "test-model-a",
-                "platform": "siliconflow",
+                "platform": "deepseek",
                 "temperature": 0.7,
                 "max_output_tokens": 1200,
                 "seeds": [101, 102, 103],
-            },
-            {
-                "id": "model_b",
-                "name": "test-model-b",
-                "platform": "siliconflow",
-                "temperature": 0.7,
-                "max_output_tokens": 1200,
-                "seeds": [201, 202, 203],
             },
         ],
         "judge_model": {
             "id": "judge",
             "name": "test-judge",
-            "platform": "siliconflow",
+            "platform": "deepseek",
             "temperature": 0.0,
             "max_output_tokens": 800,
             "seeds": [301],
@@ -94,7 +86,24 @@ def test_rejects_missing_models(tmp_path: Path) -> None:
     config = _experiment_config()
     config["models"] = []
 
-    with pytest.raises(ConfigurationError, match="exactly two tested models"):
+    with pytest.raises(ConfigurationError, match="exactly one tested model"):
+        load_experiment_config(_write_json(tmp_path / "experiment.json", config))
+
+
+def test_rejects_two_tested_models(tmp_path: Path) -> None:
+    config = _experiment_config()
+    config["models"].append(
+        {
+            "id": "model_extra",
+            "name": "test-model-extra",
+            "platform": "deepseek",
+            "temperature": 0.7,
+            "max_output_tokens": 1200,
+            "seeds": [201, 202, 203],
+        }
+    )
+
+    with pytest.raises(ConfigurationError, match="exactly one tested model"):
         load_experiment_config(_write_json(tmp_path / "experiment.json", config))
 
 

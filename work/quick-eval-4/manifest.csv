@@ -1,0 +1,5 @@
+public_id,sample_id,task_id,category,condition,repetition,run_id
+Q-01,O2-0361,S05,stress,C4,2,S05-C4-model_a-r2-20261025T172843543965Z
+Q-02,O2-0435,S06,stress,C2,7,S06-C2-model_a-r7-20261025T180542863897Z
+Q-03,O2-0189,B06,basic,C3,5,B06-C3-model_a-r5-20261025T125518531046Z
+Q-04,O2-0246,B02,basic,C1,1,B02-C1-model_a-r1-20261025T125050128310Z

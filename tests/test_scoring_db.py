@@ -105,3 +105,39 @@ def test_export_writes_deidentified_csv_and_json(database: ScoringDatabase, tmp_
     payload = json.loads(json_path.read_text(encoding="utf-8"))
     assert [item["phase"] for item in payload] == ["initial", "final"]
     assert all("rater_id" not in item for item in payload)
+
+
+def test_export_with_raters_keeps_the_pairing_needed_for_kappa(
+    database: ScoringDatabase, tmp_path: Path
+) -> None:
+    for rater in ("rater-a", "rater-b"):
+        database.save_initial_rating("sample-1", rater, _scores(2), f"{rater} 初评")
+        database.reveal_reference("sample-1", rater)
+        database.save_final_rating("sample-1", rater, _scores(3), f"{rater} 复评")
+
+    csv_path = database.export_ratings("csv", tmp_path / "by_rater.csv", include_rater=True)
+    with csv_path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert list(rows[0])[0] == "sample_id"
+    assert list(rows[0])[1] == "rater_id"
+    assert {row["rater_id"] for row in rows} == {"rater-a", "rater-b"}
+    assert len({(row["sample_id"], row["rater_id"], row["phase"]) for row in rows}) == 4
+    assert all(row["common_score"] for row in rows)
+
+    json_path = database.export_ratings("json", tmp_path / "by_rater.json", include_rater=True)
+    payload = json.loads(json_path.read_text(encoding="utf-8"))
+    assert {item["rater_id"] for item in payload} == {"rater-a", "rater-b"}
+    assert all(isinstance(item["scores"], dict) for item in payload)
+
+
+def test_deidentified_export_is_unaffected_by_the_rater_switch(
+    database: ScoringDatabase, tmp_path: Path
+) -> None:
+    database.save_initial_rating("sample-1", "rater-a", _scores(2), "初评")
+    database.reveal_reference("sample-1", "rater-a")
+    database.save_final_rating("sample-1", "rater-a", _scores(3), "复评")
+
+    plain = database.export_ratings("csv", tmp_path / "plain.csv")
+    explicit = database.export_ratings("csv", tmp_path / "explicit.csv", include_rater=False)
+    assert plain.read_text(encoding="utf-8") == explicit.read_text(encoding="utf-8")
+    assert "rater_id" not in plain.read_text(encoding="utf-8")
